@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Decision replay · Pip offline demo</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="demo.css">
+  <script defer src="demo.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <div class="brand"><img src="icon.svg" width="34" height="34" alt="">Pip</div>
+      <span class="tag">Offline demo</span>
+      <div class="note">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>
+        Fictional data · No orders
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>This offline demo uses local JavaScript to show the 12 fictional votes. It cannot place orders.</noscript>
+    <div id="demo" hidden>
+      <div class="intro">
+        <div>
+          <h1>Decision replay</h1>
+          <p>One veto can outweigh 11 yes votes. Select any agent to see why.</p>
+        </div>
+        <div class="cases" role="group" aria-label="Choose a fictional scenario">
+          <button>Holder veto</button><button>Market veto</button>
+          <button>Too few votes</button><button>Passing vote</button>
+        </div>
+      </div>
+      <div class="grid">
+        <section aria-labelledby="agents">
+          <div class="head">
+            <h2 id="agents">Agent votes</h2>
+            <div class="legend">
+              <span id="yes"></span><span id="no"></span>
+            </div>
+          </div>
+          <div class="ballot">
+            <div class="meter" aria-hidden="true">
+              <svg viewBox="0 0 260 260" id="dial"></svg>
+              <div class="score"><div><b id="count"></b> / 12</div>Yes votes<span id="compact"></span></div>
+            </div>
+            <div id="votes" role="group" aria-label="Inspect an agent’s vote"></div>
+          </div>
+          <div class="detail" role="status" aria-atomic="true">
+            <div class="detailTitle">
+              <h3 id="name"></h3><span class="pill" id="vote"></span>
+              <span id="power">Veto power</span>
+            </div>
+            <p id="reason"></p>
+          </div>
+        </section>
+        <section aria-labelledby="checks">
+          <div class="head">
+            <h2 id="checks">Decision checks</h2>
+            <span class="pill" id="result"></span>
+          </div>
+          <ol class="steps">
+            <li id="tally">
+              <h3>Vote threshold</h3>
+              <p id="threshold"></p>
+            </li>
+            <li id="veto">
+              <h3>Mandatory votes</h3>
+              <p id="mandatory"></p>
+            </li>
+            <li id="quote">
+              <h3><label for="age">Quote age after voting</label><span id="ageText"></span></h3>
+              <input type="range" id="age" min="0" max="90" value="18" aria-describedby="quoteHelp">
+              <p id="quoteHelp">Entry and exit quotes expire after 60 seconds.</p>
+            </li>
+            <li class="lock">
+              <h3>Execution disabled</h3>
+              <p id="execution"></p>
+            </li>
+          </ol>
+        </section>
+      </div>
+      <details>
+        <summary>How to read this replay</summary>
+        <p>Choose an agent to inspect its fictional evidence. The base ballot requires 10 of 12 yes votes, including both Rug Filter and Risk Gate. Either can veto the result. The shield marks those two agents.</p>
+        <p>Try Passing vote, then drag the age past 60 seconds. The older of the entry and exit quotes expires. The original votes stay on record, but the quotes need a fresh review.</p>
+        <p>This illustration assumes complete ballots and matching quotes at the vote. The full system also checks data quality, route details, costs, other risk limits and authorization. Supporting evidence can expire sooner. This demo has no connection to an account or market.</p>
+      </details>
+      <div class="sr" role="status" aria-atomic="true" id="announcement"></div>
+    </div>
+  </main>
+</body>
+</html>
