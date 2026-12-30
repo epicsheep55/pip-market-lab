@@ -1,7 +1,19 @@
 'use strict';
 (() => {
-  // Preserve bookmarks from the original Solana page.
-  if (['#overview','#agents','#checks','#history'].includes(location.hash)) {
+  // Only the standalone example declares this input. Ignore any fixture on the monitor.
+  // Missing or invalid fixtures leave the static error message in place. Never poll as a fallback.
+  const preview = document.documentElement?.hasAttribute?.('data-pip-preview') === true;
+  const example = preview && typeof pipMarketExample !== 'undefined' ? pipMarketExample : null;
+  if (preview && (example?.trading !== false || example.research !== true ||
+      !Array.isArray(example.teams) || example.teams.length !== 11 ||
+      example.state !== 'ready' || !Number.isFinite(example.as_of) ||
+      !Number.isFinite(example.fresh_for) || example.fresh_for <= 0 || example.fresh_for > 120 ||
+      example.teams.some(t => !Array.isArray(t?.rows) || t.rows.length !== t.count ||
+        t.rows.some(r => !Array.isArray(r?.votes) || r.votes.length !== (t.tracking ? 0 : 12))) ||
+      example.teams[0].rows.length !== 5 ||
+      example.teams.reduce((n,t) => n + t.rows.length, 0) !== example.coins)) return;
+  // Preserve bookmarks from the original Solana page only on the local monitor.
+  if (!preview && ['#overview','#agents','#checks','#history'].includes(location.hash)) {
     location.replace('/wallet' + location.hash);
     return;
   }
@@ -32,7 +44,7 @@
     time:'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0 M12 7v5l3 2',
     check:'m5 12 5 5L20 7', stop:'M8 3h8l5 5v8l-5 5H8l-5-5V8z M8 12h8'
   };
-  const MAJOR = ['BTC','ETH','SOL','BNB','XRP'];
+  const MAJOR = preview ? example.teams[0].rows.map(r => r.base) : ['BTC','ETH','SOL','BNB','XRP'];
   const NAMES = { BTC:'Bitcoin',ETH:'Ethereum',SOL:'Solana',BNB:'BNB',XRP:'XRP', ADA:'Cardano',
       DOGE:'Dogecoin',LTC:'Litecoin',TRX:'TRON',AVAX:'Avalanche',LINK:'Chainlink',DOT:'Polkadot',BCH:'Bitcoin Cash',
       AAVE:'Aave',UNI:'Uniswap',XLM:'Stellar',ARB:'Arbitrum',OP:'Optimism',SUI:'Sui',NEAR:'NEAR',XMR:'Monero',
@@ -40,6 +52,7 @@
   const HUES = { majors:'#75ebc8',networks:'#8bb7ff',scaling:'#b7a1ff',defi:'#6ce0b3',ai:'#b7a6ff',
       gaming:'#ffb579',infrastructure:'#68d6eb',payments:'#71b4ff',memes:'#f5a2a2',other:'#bec9d8',stable:'#c9cd8b',
       BTC:'#f59621',ETH:'#627cec',SOL:'#9b7afa',XRP:'#c6d5df',BNB:'#e9ae1e'};
+  if (preview) MAJOR.forEach((key,i) => { HUES[key] = ['#f59621','#91adff','#b9a5ff','#e9ae1e','#c6d5df'][i] });
   const TITLES = { MARKET_RISK:'Market risk', LIQUIDITY_DATA:'Liquidity & quote quality',
       TURNOVER:'24h turnover', ACTIVITY:'Trade activity', DIRECTION:'Daily direction', RANGE_POSITION:'Position in daily range',
       VWAP:'Volume-weighted average', OVEREXTENSION:'Rise above daily low', BEST_BID:'Buyer depth at best price',
@@ -47,7 +60,7 @@
   const PAGE=12;
   let model=null, byKey=new Map(), byPair=new Map(), assets=[], group='popular', page=1;
   let view='markets', selected=null, timer=0, lastUpdate=0, hiddenTime=0, filtered=[], lastStale=0;
-  const now=()=>Date.now()/1000;
+  const now=()=>preview ? example.as_of : Date.now()/1000;
   const clean=(a)=>a.replaceAll(' ','').toUpperCase();
   const num=n=>Number.isFinite(n)?n.toLocaleString('en-US'):'—';
   const fmt=(n,min,max)=>Number.isFinite(n)?n.toLocaleString('en-US',{minimumFractionDigits:min,maximumFractionDigits:max}):'—';
@@ -83,7 +96,7 @@
     const d=add(el,'div');add(d,'small','',label);add(d,'b','',value)
   }
   function coin(a){
-    const ticker=a.base,mark=MAJOR.includes(ticker);
+    const ticker=a.base,mark=!preview && MAJOR.includes(ticker);
     const e=elem('span','coin'+(mark?' mark '+ticker.toLowerCase():''));
     e.style.setProperty('--ink',HUES[ticker]||HUES[a.team]||'#99beff');e.setAttribute('aria-hidden','true');
     if(!mark || ticker==='BTC'){e.textContent=mark?'₿':ticker.replace(/^[0-9]{2,}/,'').slice(0,2);return e}
@@ -175,7 +188,7 @@
     const target=location.hash.slice(1);
     view=['teams','signals'].includes(target)?target:'markets';
     const title={markets:'Markets',teams:'Category teams',signals:'Research signals'}[view];
-    $('title').textContent=title;document.title='Pip • '+title;
+    $('title').textContent=title;document.title=(preview?'Pip offline · ':'Pip • ')+title;
     for(const n of ['markets','teams','signals']){
       $(n+'View').hidden=view!==n;
       const link=$('nav-'+n);
@@ -188,12 +201,12 @@
     if(view!=='markets')location.hash='markets';
     filters();table();
   }
+  const volume=(a,b)=>b.volume-a.volume||a.base.localeCompare(b.base);
+  const votes=(a,b)=>Number(flag(b))-Number(flag(a))||Number(!a.votes.length)-Number(!b.votes.length)||
+      Number(!!a.vetoes.length)-Number(!!b.vetoes.length)||b.yes-a.yes||a.waiting-b.waiting||volume(a,b);
   function findRows(){
     const q=clean($('query').value);
     const primary=r=>{const i=MAJOR.indexOf(r.base);return i<0?99:i};
-    const volume=(a,b)=>b.volume-a.volume||a.base.localeCompare(b.base);
-    const votes=(a,b)=>Number(flag(b))-Number(flag(a))||Number(!a.votes.length)-Number(!b.votes.length)||
-        Number(!!a.vetoes.length)-Number(!!b.vetoes.length)||b.yes-a.yes||a.waiting-b.waiting||volume(a,b);
     const sorters={
       default:group==='popular'?(a,b)=>primary(a)-primary(b)||volume(a,b):group==='all'?volume:votes,
       volume,support:(a,b)=>b.yes-a.yes||votes(a,b),up:(a,b)=>b.pct24-a.pct24||volume(a,b),down:(a,b)=>a.pct24-b.pct24||volume(a,b),
@@ -267,7 +280,7 @@
     else if(r.min_order>model.ticket)msg+=' The '+min+' minimum exceeds '+cap+' at parity.';
     else if(r.min_order>model.ticket*.85*.998)msg+=' The '+min+' minimum could prevent a sale after a 15% fall at '+cap+' with a 0.20% allowance.';
     else msg+=' The '+min+' minimum alone cannot establish that a trade is possible.';
-    add(status,'p','',msg+' Public market teams cannot submit orders.');
+    add(status,'p','',msg+(preview?' This example cannot place orders.':' Public market teams cannot submit orders.'));
     const latest=signalRows(r.team).find(x=>x.symbol===r.symbol);
     if(latest){
       const note=latest.state==='measured'?pct(latest.change)+' after the 0.20% example deduction':latest.state==='waiting'?'waiting for a later bid':'no matching bid in time';
@@ -310,7 +323,9 @@
     }else{
       add(body,'h3','noteTitle','Tracking only');add(body,'p','detailBlurb',t.mission+' No research flag is possible for this group.')
     }
-    add(body,'p','detailBlurb','Prices, spread and activity come from public Binance spot data. Signals are independent of the wallet.');
+    add(body,'p','detailBlurb',preview ?
+      'Prices and votes are fictional. The dollar illustration assumes one SIM equals one dollar.' :
+      'Prices, spread and activity come from public Binance spot data. Signals are independent of the wallet.');
     const nav=button('textLink',()=>{$('detail').close();filter(t.key)},'Show '+t.title);
     nav.append('View '+t.title,icon('right'));body.append(nav)
   }
@@ -344,13 +359,14 @@
       const status=t.error?'Unavailable':!fresh()?'Paused':!t.count?'No fresh rows':t.tracking?'Prices only':n?n+' flagged':t.warm===t.count?'Collecting history':'Reviewing';
       add(state,'b',t.error?'down':n?'up':'',status);
       add(state,'small','',t.tracking?'No voting':num(t.evaluated)+' checks');
-      const lead=t.rows.find(active);
+      // The monitor sends sorted rows. The fixture preserves card order instead.
+      const lead=preview ? t.rows.filter(active).sort(votes)[0] : t.rows.find(active);
       if(lead&&!t.tracking){
         const line=add(card,'div','line');add(line,'small','','Top review');
         const op=button('textLink',()=>openAsset(lead.base));op.append(lead.base,tag(lead,true));line.append(op)
       }
       const issue=t.blockers[0];
-      const summary=t.error?'This team did not report a full check.':t.tracking?'Only public marks are tracked.':
+      const summary=t.error?'This team did not report a full check.':t.tracking?(preview?'Example prices only.':'Only public marks are tracked.'):
         issue?'Frequent NO · '+(TITLES[issue[0]]||issue[0])+' ('+num(issue[1])+')':
           t.warm?'Waiting for recent prices':'No negative readings this round';
       add(card,'p','blockers',summary);
@@ -421,14 +437,14 @@
       ['Mean change',pct(mean),'Equal weight per reading',tone(mean)]
     ]);
     $('ledger').hidden=!events.length;$('noSignals').hidden=!!events.length;
-    $('noSignals').textContent=!fresh()?'Awaiting the next public readings.':'No qualifying lead recorded for this selection. Each team needs 15 minutes of price history, 10 YES votes and both risk checks.';
+    $('noSignals').textContent=preview?'No example signals for this team.':!fresh()?'Awaiting the next public readings.':'No qualifying lead recorded for this selection. Each team needs 15 minutes of price history, 10 YES votes and both risk checks.';
     scoreBreakdown(events,done);
     const target=$('signals');target.replaceChildren();
     for(const e of events){
        const row=add(target,'tr'),identity=add(row,'td');
        add(identity,'b','',e.symbol);add(identity,'small','muted',e.team);
        const sized=Number.isFinite(e.minimum)?(e.minimum>model.ticket?'Over cap':'Check limits'):'Unknown size';
-       add(identity,'small','muted',sized).title='Published minimum at signal time '+num(e.minimum)+' '+e.symbol.slice(-4);
+       add(identity,'small','muted',sized).title=(preview?'Fictional minimum ':'Published minimum at signal time ')+num(e.minimum)+' '+(preview?'SIM':e.symbol.slice(-4));
        const when=add(row,'td','',stamp(e.at));when.title=new Date(e.at*1000).toLocaleString();
        add(row,'td','',e.yes+'/12');add(row,'td','',price(e.ask));
        const bid=add(row,'td','',price(e.bid));if(e.mark)add(bid,'small','muted',stamp(e.mark));
@@ -439,7 +455,9 @@
     const relative=matches.length?matches.filter(e=>e.edge>0).length+' of '+matches.length+' matched observations beat BTC. ':'No matched BTC comparisons yet. ';
     const tooLarge=events.filter(e=>Number.isFinite(e.minimum)&&e.minimum>model.ticket).length;
     const budgetNote=events.length?num(tooLarge)+' of '+num(events.length)+' tracked markets had a minimum above the $'+model.ticket.toFixed(2)+' example when flagged. ':'';
-    $('timing').textContent=budgetNote+relative+'The last column shows the difference in percentage points against BTC in the same quote currency. Changes use the starting ask and a later bid less an illustrative 0.20%. Times are local. Missing prices stay out of the average. '+(model?.saved?'Public observations are saved locally for 24 hours.':'This view can only show the current session.')+' No actual trades.'
+    $('timing').textContent=preview ?
+      'The last column compares each example with a fictional 0.12% move in ELOVA, in percentage points. Pending and missed signals stay out of averages.' :
+      budgetNote+relative+'The last column shows the difference in percentage points against BTC in the same quote currency. Changes use the starting ask and a later bid less an illustrative 0.20%. Times are local. Missing prices stay out of the average. '+(model?.saved?'Public observations are saved locally for 24 hours.':'This view can only show the current session.')+' No actual trades.'
   }
 
   function render(){
@@ -454,7 +472,13 @@
         error:'Pip cannot reach the local price monitor. It will check again shortly.'};
       notices.textContent=(note[model.state]||note.stale)+(model.http?' HTTP '+model.http+'.':'')+(model.last_success?' Last update at '+stamp(model.last_success)+'.':'')+(model.retry>now()?' Next check around '+stamp(model.retry)+'.':'')
     }
-    if(valid){
+    if(preview){
+      $('caption').textContent={
+        markets:num(assets.length)+' simulated assets · Spot teams · Card changes cover 24h',
+        teams:'9 voting teams · 2 price trackers · Scripted checks',
+        signals:'Fictional follow-ups · Prices illustrate the effect of costs'
+      }[view];
+    }else if(valid){
       $('caption').textContent={
         markets:num(assets.length)+' assets · Binance spot · Card changes show the past 24h',
         teams:'9 voting teams · 2 price trackers · 12 checks per screened market',
@@ -467,7 +491,11 @@
     if(view==='teams')drawTeams();
     if(view==='signals')drawSignals();
     if($('detail').open)drawDetails();
-    if(valid){
+    if(preview){
+      $('limitsTitle').textContent='A flag starts a review';
+      $('limits').textContent='At least 10 of 12 checks must pass, including both risk checks. Compare VYRA and ORVEN. Both scored 10, but only one cleared the vetoes.';
+      $('cycle').textContent='Fixed example · No updates';
+    }else if(valid){
       const ticket='$'+model.ticket.toFixed(2);
       $('limitsTitle').textContent='What fits a '+ticket+' order?';
       $('limits').textContent=num(model.above_min)+' of '+num(model.coins)+' selected markets have a published minimum above '+ticket+' at USDT or USDC parity. '+
@@ -503,7 +531,7 @@
     if(chosen){for(const tr of $('rows').children)if(tr.dataset.asset===chosen)tr.querySelector('button')?.focus({preventScroll:true})}
   }
   async function refresh(){
-    if(lastUpdate)return;
+    if(preview || lastUpdate)return;
     clearTimeout(timer);
     if(document.hidden){timer=setTimeout(refresh,30000);return}
     const aborter=new AbortController();lastUpdate=setTimeout(()=>aborter.abort(),8500);
@@ -554,12 +582,19 @@
       e.preventDefault();$('query').focus()
     }
   });
+  window.addEventListener('hashchange',()=>{if($('detail').open)$('detail').close();selectView();window.scrollTo(0,0)});
+  if(preview){
+    accept(example);
+    selectView();
+    $('previewError').hidden=true;
+    $('previewBody').hidden=false;
+    return;
+  }
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden){hiddenTime=now();return}
     if(now()-hiddenTime>8)refresh();
     tick()
   });
-  window.addEventListener('hashchange',()=>{if($('detail').open)$('detail').close();selectView();window.scrollTo(0,0)});
   setInterval(()=>{if(!document.hidden)tick()},5000);
   selectView();refresh()
 })();

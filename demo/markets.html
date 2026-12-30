@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en" data-pip-preview>
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Pip · Offline markets</title>
+  <link rel="icon" href="../outputs/crypto_consensus/dashboard/web/icon.svg">
+  <link rel="stylesheet" href="../outputs/crypto_consensus/dashboard/web/markets.css">
+  <style>
+    @font-face{font-family:Demo;src:url("../outputs/crypto_consensus/dashboard/web/manrope.woff2");font-weight:200 800}
+    :root,.majorPrice small,th,.asset,.names>small,td small,td .muted,.scoreRow.scoreHead,#ledger td::before{font-family:Demo,system-ui,sans-serif}
+    header{position:sticky;top:0;z-index:5}
+    html{scroll-padding-top:155px}
+    #previewError{padding:2rem 0}
+    #previewError a{color:var(--green)}
+    #teams,#signals{scroll-margin-top:2000px}
+    .offline{color:var(--green);font-weight:700;font-size:13px}
+    .tools a{color:var(--fg);font-weight:650;font-size:13px}
+    .drawerHead{color:var(--green)}
+    @media(max-width:1000px){
+      .header{height:auto;flex-wrap:wrap;padding-top:11px;gap:5px 16px}
+      nav{order:3;width:100%;height:44px;justify-content:space-around}
+    }
+    @media(max-width:620px){
+      .tools{display:contents}.tools a{margin-left:auto}
+      .offline{order:2;width:100%;font-size:12px;text-align:center}
+      nav{margin-top:0}
+    }
+    @media(max-width:660px){#ledger td:nth-child(7)::before{content:"vs ELOVA"}}
+  </style>
+  <script defer src="markets-fixture.js"></script>
+  <script defer src="../outputs/crypto_consensus/dashboard/web/markets.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap header">
+    <div class="brand"><img width="34" height="34" alt="" src="../outputs/crypto_consensus/dashboard/web/icon.svg">Pip</div>
+    <nav aria-label="Spot research">
+      <a href="#markets" id="nav-markets"><i data-icon="market"></i>Markets</a>
+      <a href="#teams" id="nav-teams"><i data-icon="grid"></i>Teams</a>
+      <a href="#signals" id="nav-signals"><i data-icon="signal"></i>Signals<span id="newFlags" hidden></span></a>
+    </nav>
+    <div class="tools"><span class="offline">Offline preview · Fictional data · No orders</span>
+      <a href="index.html">← Decision replay</a>
+    </div>
+  </div>
+</header>
+<p class="wrap" id="previewError" role="status">If the offline example doesn’t load, extract the full project first and enable local JavaScript. <a href="index.html">Return to the decision replay</a></p>
+<main class="wrap" id="previewBody" hidden>
+  <div class="intro">
+    <div><h1 id="title">Markets</h1><p id="caption">Fictional spot markets</p></div>
+    <div id="state">SIM = fictional price units<span id="status" hidden></span></div>
+  </div>
+  <div id="sourceNotice" class="notice" hidden></div>
+  <section id="marketsView">
+    <div class="majors" id="majors"></div>
+    <div class="explore">
+      <aside class="panel sidebar">
+        <div class="panelHead"><h2>Categories</h2><a href="#teams">Teams <i data-icon="right"></i></a></div>
+        <div id="filters"></div>
+      </aside>
+      <section class="panel" id="marketCard">
+        <div class="toolbar">
+          <div class="headText"><h2 id="marketTitle">Popular coins</h2><small id="matched"></small></div>
+          <div class="inputs">
+            <label class="search"><i data-icon="search"></i>
+              <input id="query" type="search" maxlength="45" placeholder="Search all assets" aria-label="Search all assets" autocomplete="off" spellcheck="false"><kbd>/</kbd>
+            </label>
+            <label class="sort"><i data-icon="sort"></i>
+              <select id="sort" aria-label="Sort assets">
+                <option value="default">Default order</option><option value="volume">24h volume</option>
+                <option value="support">Most YES</option><option value="up">24h gainers</option>
+                <option value="down">24h losers</option><option value="cost">Tight spread</option>
+                <option value="name">A to Z</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="compactFilter"><label for="category">Category</label><select id="category"></select></div>
+        <p id="filterNote" class="filterNote"></p>
+        <div class="tableWrap">
+          <table id="marketTable" aria-label="Fictional markets">
+            <thead><tr><th>Asset</th><th>Price</th><th class="change">Past 24h</th><th class="hideMid">15m</th>
+              <th class="hideSm">24h volume</th><th class="hideMid">Spread</th><th>Checks</th><th class="chevron"></th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <p id="empty" class="empty" hidden></p>
+        <div class="pagination">
+          <small id="range"></small>
+          <div><button id="prev" aria-label="Previous page"><i data-icon="left"></i></button>
+            <small id="page"></small><button id="next" aria-label="Next page"><i data-icon="right"></i></button></div>
+        </div>
+      </section>
+    </div>
+  </section>
+  <section id="teamsView" hidden>
+    <div class="summary" id="deskMetrics"></div>
+    <div class="panelHead"><h2>Team reports</h2><span class="sub">Scripted examples</span></div>
+    <div class="teamGrid" id="teams"></div>
+  </section>
+  <section id="signalsView" hidden>
+    <div class="summary" id="signalMetrics"></div>
+    <section class="panel scoreStudy" id="scoreStudy" hidden>
+      <div class="studyHead">
+        <div><h2>How did each vote count do?</h2><p id="studyScope"></p></div>
+        <div class="costChoice" role="group" aria-label="Illustrative deduction">
+          <span>Test cost</span>
+          <button data-bp="0" aria-pressed="false">0%</button>
+          <button data-bp="20" aria-pressed="true">0.20%</button>
+          <button data-bp="50" aria-pressed="false">0.50%</button>
+        </div>
+      </div>
+      <div class="scoreGrid" role="table" aria-label="Fictional changes by vote count">
+        <div class="scoreRow scoreHead" role="row">
+          <span role="columnheader">Votes</span><span role="columnheader">Positive</span>
+          <span role="columnheader">Mean</span><span role="columnheader">Excl. best</span>
+        </div>
+        <div role="rowgroup" id="scoreRows"></div>
+      </div>
+      <div class="scoreContext"><p id="costExample" aria-live="polite"></p><p id="costCaution"></p></div>
+    </section>
+    <div class="panel">
+      <div class="sectionHead">
+        <div><h2>Fictional signals</h2><p>These earlier examples use a fixed 0.20% cost. A missing price stays unknown.</p></div>
+        <label class="sort"><select id="signalTeam" aria-label="Filter signals by team"></select></label>
+      </div>
+      <div class="ledgerWrap" tabindex="0" role="region" aria-label="Example signals">
+        <table id="ledger"><thead><tr><th>Market</th><th>Flagged</th><th>Checks</th><th>First ask</th>
+          <th>Later bid</th><th>Change</th><th>vs ELOVA</th></tr></thead><tbody id="signals"></tbody></table>
+      </div>
+      <div class="empty" id="noSignals" hidden></div>
+      <p class="notes" id="timing"></p>
+    </div>
+  </section>
+  <section class="explain">
+    <div class="rule"><i data-icon="shield"></i><div><h3 id="limitsTitle"></h3><p id="limits"></p></div></div>
+  </section>
+</main>
+<footer class="wrap"><span>Offline walkthrough · All prices and votes are fictional</span><span id="cycle"></span></footer>
+<dialog id="detail" aria-labelledby="assetName">
+  <div class="drawerHead"><b>Fictional data · No orders</b><button id="close" aria-label="Close details"><i data-icon="close"></i></button></div>
+  <div id="detailBody"></div>
+</dialog>
+</body>
+</html>

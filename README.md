@@ -4,13 +4,13 @@
 
 Pip is a Python research platform for studying market signals in crypto and equities. I built it with AI assistance to make each decision inspectable, from the first observation to the checks that can still block an order. The twelve voting agents are deterministic Python workers. AI assisted with design, implementation, test generation and independent review during development.
 
-[Download all source](https://github.com/epicsheep55/pip-market-lab/archive/refs/heads/main.zip) · [Download the 237 KB demo](https://github.com/epicsheep55/pip-market-lab/archive/5d47a8ed46e9fa8936c1a1bda425a7b104368e0b.zip) · [Architecture](docs/ARCHITECTURE.md) · [AI workflow](docs/AI_WORKFLOW.md) · [Research](work/README.md)
+[Download the full project](https://github.com/epicsheep55/pip-market-lab/archive/refs/heads/main.zip) · [237 KB decision demo](https://github.com/epicsheep55/pip-market-lab/archive/5d47a8ed46e9fa8936c1a1bda425a7b104368e0b.zip) · [Architecture](docs/ARCHITECTURE.md) · [AI workflow](docs/AI_WORKFLOW.md) · [Research](work/README.md)
 
 ![Pip's offline decision replay shows 11 yes votes. The holder-concentration veto still blocks the decision.](docs/assets/decision-replay.png)
 
 ## Try it in one minute
 
-1. Extract either ZIP. The small one includes the walkthrough and the stock and crypto example. The full version also includes the engine, tests and research archive.
+1. Download and extract the **full project** to explore both dashboards, the engine, tests and research archive. The small ZIP contains just the decision replay and the stock and crypto example.
 2. Open **`demo/index.html`** in a browser. Select **Rug Filter** to see how one risk check can stop an 11–1 vote.
 3. Switch to **Passing vote**. Drag the quote age past 60 seconds. The decision still passed at the time of the vote, but its quote has expired.
 
@@ -34,6 +34,16 @@ python verify.py
 ```
 
 The first command runs two versions of a fictional candidate through the actual ballot counter. The second checks all **4,096 complete YES/NO combinations**, malformed inputs and the four browser scenarios. Of the 79 patterns with at least ten YES votes, 23 contain a risk veto. Exactly 56 pass the complete ballot rule. That number has no predictive meaning for market behavior.
+
+## Explore the Markets dashboard
+
+In the full download, choose **Markets →** in the replay or open **`demo/markets.html`**. Select **VYRA** and **ORVEN**. Both have 10 YES votes. One hits a risk veto. The other becomes a research lead.
+
+![Pip Markets showing 31 fictional assets. VYRA is vetoed while ORVEN is flagged for review.](docs/assets/markets.png)
+
+Open **Teams** to inspect the nine voting teams and two price trackers. In **Signals**, change the cost from 0% to 0.50%. Four positive outcomes become two. One missed price and one pending observation stay out of the calculation.
+
+The [dashboard renderer](outputs/crypto_consensus/dashboard/web/markets.js) reads [fictional data](demo/markets-fixture.js) from disk. This example uses the spot market checks, which differ from the Solana launch roles in the first screen. You can verify the example and its failure cases with `node demo/check-markets.cjs`. No package install is required.
 
 ## Reproduce an experiment
 
