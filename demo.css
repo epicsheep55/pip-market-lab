@@ -26,7 +26,8 @@ header{border-bottom:1px solid #242d35;background:#0c1015}
 .bar{height:74px;gap:18px}
 .brand{gap:10px;font-size:25px;letter-spacing:-.055em}
 .tag,.pill{font-size:12px;line-height:1.5;font-weight:750;padding:4px 10px;border-radius:7px}
-.tag{background:#13302b;color:#70f3c8}
+.tag{background:#13302b;color:#70f3c8;text-decoration:none}
+.tag:hover{background:#18453d;text-decoration:underline}
 .note{margin-left:auto;gap:7px;font-size:14px;font-weight:550;color:var(--muted)}
 .note svg{width:16px;height:16px}
 .intro,.head,.steps h3{justify-content:space-between;gap:10px}
