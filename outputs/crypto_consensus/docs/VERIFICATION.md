@@ -1,0 +1,72 @@
+> **Design archive.** This describes the original desktop application. The [public build](../../../README.md) starts offline and blocks wallet access through its CLI. Configurations, historical counts and optional provider requirements may differ. Do not enter credentials for the demo.
+
+# Release checks
+
+[Quick start](../README.md) · [How decisions work](DESIGN.md) · [Operations](OPERATIONS.md)
+
+## Route and price checks
+
+The [preview tests](../tests/test_route_preview.py) compare the public request with the wallet request on all nine combinations of supported Raydium bridges. They check the exact return quantity, unbound and expired migration proof, inconsistent amounts, unsupported instructions, credentials, 429 responses, bad pools and impacts at and just above 1%. [Ranking tests](../tests/test_affordable_markets.py) cover lower-cost research, creator retries, surges and rotation. The [small wallet tests](../tests/test_small_wallet_routes.py) exercise unsigned final checks separately.
+
+A public comparison on 24 December 2026 ran 24 pairs of sequential checks across six previously reviewed tokens. The order reader cleared one round trip and the constrained preview cleared seven. The checks used 0.42, 0.82 and 0.724841 USDC, with the last amount representing an example after account and network reserves. Two additional markets had insufficient depth or a changed pool and were excluded before quoting. Public prices could move between calls. Both approaches used the same 1% impact ceiling and required at least a 95% minimum return after estimated network costs, before rent.
+
+These are repeated observations from selected markets. They cannot establish profitability, a fill rate or the probability of ten approvals. No archived votes were changed. No private wallet was used for the comparison.
+
+## Reaching ten votes
+
+The [member mode tests](../tests/test_tg_member.py) confirm that a missing invitation leaves the queue untouched. The offline twelve-worker test uses original public commands from five earlier and ten current authors. Nine other approvals and a Telegram YES meet the threshold. One withdrawal returns the total to nine with no trades. Removing the bot, elevating its privileges or losing a listing invalidates the sample. The [parser checks](../tests/test_tg_member_event.py) reject private messages and impersonation. The [dashboard tests](../tests/test_tg_member_ui.py) distinguish discovery, access and actual submissions.
+
+The [guest participation test](../tests/test_tg_guest.py) runs twelve independent voter processes with controlled Telegram updates. Five earlier contributions and ten current ones produce a Telegram YES with developer and X evidence missing. One withdrawal lowers the total from ten to nine even with a displayed audience of 500,000. It sends no messages or trades. The [edge cases](../tests/test_tg_guest_edges.py) cover copied growth, a stale sample, fresh consent and a group rotation with an already busy queue.
+
+The [connected feed test](../tests/test_connected_paths.py) sends controlled provider responses through the feed readers and twelve distinct voter processes. A $0.42 fixture meets the threshold with eligible X activity, a public Telegram count and no developer approval. On a repeat during the X cooldown, the same other evidence yields nine. The [vote tests](../tests/test_quorum_path.py) also verify the path with both social checks missing and all ten other approvals. A mandatory veto blocks a ten-vote ballot in either case.
+
+The [public pagination tests](../tests/test_creator_pages.py) exercise a full 1,002-transaction review, a list of 12,000 records, a missing terminal page, failed cursors, old outflows, duplicates, timeouts and wallet pauses. Repeated interruptions must retain all previously observed activity. New pages cannot replace a previously known suffix. The [flow checks](../tests/test_flow_overlap.py) cover quiet markets, distinct volume windows, route preferences, smaller setups and protected rechecks. The [backup feed tests](../tests/test_shrine.py) cover concentration, sellers arriving later, replayed messages and conflicting signatures.
+
+The [developer rotation tests](../tests/test_creator_rotation.py) preserve the original single-page request budget. The [restart tests](../tests/test_volume_restart.py) cover corrupt data, old pools, conflicting snapshots and volume window separation. The [dashboard checks](../tests/test_quorum_ui.py) cover consistent totals, missing evidence and both vetoes. The [review counters](../tests/test_followups.py) require flow and risk votes to come from the same ballot.
+
+These tests measure vote correctness. They cannot estimate the frequency or profitability of qualifying trades. The wallet, signer, execution limits and approval rule are unchanged.
+
+## FLIP12 role update · 23 December 2026
+
+The release checks use Windows and CPython 3.12.16. All 929 offline tests passed in a clean copy of the release. Dashboard checks also covered the distinction between voter status and token coverage, the free search delay and the wallet change shown before any trades. Follow-up tests cover the entry and exit bridge filters, credit holds, expired quotes, watch-only chart analysis and interrupted creator lookups. See the command at the end to run the current suite.
+
+| Check | Observed result |
+| --- | --- |
+| Twelve production voters | A synthetic strong setup with no independent social evidence finished at 10/12. A partial exit, pool mismatch, expired quote or creator sale blocked the affected cases. The separate tutorial replay uses invented numbers and no orders. |
+| Public inputs | A free X sample returned one post and a further page indicator. It did not qualify for a YES. Telegram returned the member count of a listed public channel. A count carries no post evidence. A public trade sample matched ten of twelve swaps to a pool and price. Coverage changes by token. |
+| Spending controls | Temporary journals verified concurrent callers, process interruptions, small daily budgets, refunds of unused page reservations, UTC reset, key rotation, a damaged ledger, and rejection of paid or mixed balances. Unconfirmed requests consume their full reservation. |
+| Dashboard | The three groups of four show process identity, evidence, time and vote. A second local server cannot take over the first one's port. The three bundled browser scripts passed syntax checks. |
+
+## Earlier release checks · 23 December 2026
+
+The 707-test suite covers the installed project and a clean Windows installation extracted from the release archive. The public scanner ran with swaps disabled. The automated tests use no real wallet, private exchange account, personal signing key, live order or deposit.
+
+| Check | Observed result |
+| --- | --- |
+| Voting math | All 4,096 YES/NO patterns tested. Only 56 qualify. Both veto voters must say YES, and at least eight of the remaining ten must agree. |
+| Requested market scenarios | 20 named scenarios exercised strong entries, 9-vote and 10-vote boundaries, mint and freeze controls, concentration, rug flags, thin and unlocked pools, developer sales, social manipulation, wash proxies, falling momentum, macro shocks, missing evidence and both vetoes together. |
+| Process independence | Windows reported 12 different voter process IDs. All twelve returned current ballots after restarting the upgraded guardian. The dashboard distinguishes process heartbeats from returned votes. |
+| Fault recovery | Disposable process pools exercised one failed voter, eleven simultaneous failures, a terminated supervisor, stalls, malformed ballots and stale reports. The guardian operates only on the monitoring processes. Tests also covered a manual stop and a restart following a significant clock gap. |
+| Accounting | Offline fixtures covered the three-position cap, fee and rent reserves, USD/USDC conversion, exact token units, partial profits, both halt modes, deposits, withdrawals, missing marks and restart-safe equity halts. Receipt tests exercised duplicate submissions to the archive, disk errors and private CSV exports. |
+| Execution | An offline integration ran twelve voter processes through a fake signer and controlled receipts, including an uncertain submission, restart and protective exit. A changed or unaudited entry pool, stale price or excessive loss estimate blocks submission. |
+| $10 limits | Tested the exact $8.50 floor, rejection over $10, fee and rent accounting down to individual units, mandatory return-quote minimums, blocked missing account setup and old funded-ledger rejection. Some historical accounting tests use deliberately larger fixture-only limits. The $10 integration tests use the installed constants and simulated receipts. |
+| Net balance | The first confirmation binds the starting value to the ledger. Tested cancellation, stop during setup, changed amounts and prices, old finality slots, profile mismatches, expired costs, return quotes and repeated authorization. Checked 5–10% sizing at every cent from $0.10 through $10 and immediately around rounding boundaries. The fixed profile and existing funded ledgers retain their pause rules. |
+| Small orders | At a sample $8 start and $59.66 SOL, the $0.40 minimum and $0.80 total cap were exercised end to end. A strong ballot, two new accounts at 754,475 lamports each and a 50,000-lamport fee ceiling allowed up to 0.706993 USDC in the fixture. Tests rejected one excess lamport, mismatched simulated transfers, expired rent, a stop during the quote and a $0.60 purchase that would trip its immediate stop. Live public checks used only the account sizes, with no wallet details. |
+| Transfer estimates | The local calculator checks units, test splits, exchange fees and minimums, the SOL balance after deductions, and the $10 gross cap. Cross-checked 2,971 synthetic balances against the Python rules. The example uses public Binance fee observations and sample amounts. Private conversion, withdrawal and eligibility checks remain with the account holder. |
+| Benchmark | Compared the installed Day Trader exit planner and wallet triggers at normalized prices. Checked 981 trade counts, realized and unrealized changes, external withdrawals, duplicate receipts, stale data, open position levels, disconnected status and the reset control. The 40,000× comparison cannot change an order. A separate 24-hour view checks later observations for the same pool, flags missing or stale samples and keeps those changes separate from portfolio returns. |
+| Token-2022 | In a public sample of 21 mints, 16 passed the narrow mint and pool checks. Three failed mint checks and two used unsupported quote assets. These checks alone cannot authorize a trade. Offline integration also exercised a guarded Token-2022 entry and exit signal. |
+| Wallet safety | Fixed test vectors checked encryption, tamper detection, cancellation, backup verification and address binding. The zero-entropy public BIP-39 test vector derived the same first Solana address using Solders and a separate BIP-44 implementation. Private display controls were exercised using dummy words. |
+| Start menu | Tested all three keys in an isolated Windows folder against an inactive substitute. Cancel never opens a wallet. The other choices take separate paths for fixed limits and net balance. |
+| Emergency stop | Tested in a disposable installation with an empty wallet fixture and no Python on the command path. Both stop signals were created. No running user session was affected. |
+| Browser and terminal | Checked the overview, live worker cards, vote details, history, wallet status, local questions, responsive layout, stopped states and disconnected balance rendering. An earlier disconnected-display error was corrected. Missing equity now stays blank. Tested updates to the session badge, entry checks and open wallet panel on both authorization and stop. The local chat hides a pasted approval line. |
+| Public services | Read live DEX Screener, GeckoTerminal, RugCheck, USD market data and Binance public quotes. Also checked mainnet identity and unsigned route responses. Some third-party trade samples were temporarily rate-limited. Subsequent requests observe provider cooldowns. |
+| Jupiter and Codex | Confirmed both MCP registrations and their restricted tool lists. Exercised public Jupiter token data, USD prices and unsigned round-trip quotes at 0.50 USDC. Read scanner health and recent votes over the local MCP connection. A replacement process must vote before Codex presents its ballots as current. Health distinguishes USD pricing from two-way quotes. The application rejects incompatible routes. |
+| GMGN, creator history and social data | Exercised query-only API responses, rate limits, identity mismatches, adverse sales, opt-in spending limits and missing history with fixtures. A public Solana sample checked creator activity parsing. A credential-free TLS check reached GMGN’s official host over IPv4. The signed-in GMGN API page rejected read-only registration below its $100 balance requirement. No key was issued. GMGN queries and paid social calls remain disabled. |
+
+## What still needs independent verification
+
+These are software and data checks. They do not establish positive returns, real fills, inclusion in a block, timely exits, wallet recovery on the user’s device or end-to-end operation under mainnet load. The public clip’s results remain unverified. No external audit was performed. The private signing path and its dependencies should be reviewed before any money is put at risk.
+
+The archive contains source, web assets, instructions, pinned dependencies and offline tests. It excludes account state, market history, local credentials, user observations, backup files, Python environments and caches.
+
+Run `.\.venv\Scripts\python.exe -B -X utf8 -m unittest discover -v` after installation to repeat the tests. The browser arithmetic checks use Node.js and can be skipped automatically if it is unavailable. The [market cases](../tests/test_consensus.py), [fixed-profile execution](../tests/test_mainnet_integration.py), [net-balance integration](../tests/test_balance_integration.py), [cost estimates](../tests/test_account_costs.py) and [benchmark checks](../tests/test_benchmark.py) exercise separate parts of the system. See also the [guarded scenarios](../tests/test_guarded_integration.py), [guardian checks](../tests/test_guardian.py) and [Codex tests](../tests/test_codex_research.py).

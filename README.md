@@ -4,7 +4,7 @@
 
 Pip is a Python research platform for studying market signals in crypto and equities. I built it with AI assistance to make each decision inspectable, from the first observation to the checks that can still block an order. The twelve voting agents are deterministic Python workers. AI assisted with design, implementation, test generation and independent review during development.
 
-[Download the project](https://github.com/epicsheep55/pip-market-lab/archive/refs/heads/main.zip) · [Decision demo](demo/) · [Stock and crypto replay](replay/README.md)
+[Download the project](https://github.com/epicsheep55/pip-market-lab/archive/refs/heads/main.zip) · [Decision demo](demo/) · [Stock and crypto replay](replay/README.md) · [Architecture](docs/ARCHITECTURE.md) · [Python app](outputs/crypto_consensus/)
 
 ![Pip's offline decision replay shows 11 yes votes. The holder-concentration veto still blocks the decision.](docs/assets/decision-replay.png)
 
@@ -15,6 +15,25 @@ Pip is a Python research platform for studying market signals in crypto and equi
 3. Switch to **Passing vote**. Drag the quote age past 60 seconds. The decision still passed at the time of the vote, but its quote has expired.
 
 The walkthrough uses fictional inputs. It works from disk with no server, keys, wallet or external requests. The 60-second cutoff belongs to this example.
+
+## What the code demonstrates
+
+| Engineering question | Where to look |
+| --- | --- |
+| How do you keep 12 workers observable? | [Worker pool](outputs/crypto_consensus/core/workers.py), [supervisor](outputs/crypto_consensus/core/supervisor.py) and [health reports](outputs/crypto_consensus/core/health.py) |
+| What happens if one worker times out or sends a duplicate? | [Typed models](outputs/crypto_consensus/core/models.py) and [voting engine](outputs/crypto_consensus/core/voting_engine.py) |
+| How can the scanner avoid repeating the same rejection? | [Review memory](outputs/crypto_consensus/data/review_memory.py) and [candidate pipeline](outputs/crypto_consensus/core/pipeline.py) |
+| How can a passing vote still fail? | [Risk checks](outputs/crypto_consensus/agents/risk.py), [route validation](outputs/crypto_consensus/live/routes.py) and [preflight](outputs/crypto_consensus/live/preflight.py) |
+| How do you avoid looking ahead in a simulation? | [Replay rules](replay/example.py) and [tests](replay/test_replay.py) |
+
+### Verify the voting rule
+
+```sh
+python demo.py
+python verify.py
+```
+
+The first command runs two fictional candidates through the actual ballot counter. The second checks all **4,096 complete YES/NO combinations**, malformed inputs and the four browser scenarios. Of the 79 patterns with at least ten YES votes, 23 contain a risk veto. Exactly 56 pass the complete ballot rule. That number has no predictive meaning for market behavior.
 
 ## Reproduce an experiment
 
@@ -35,3 +54,18 @@ The replay ranks fictional funds by their worst joint day and tests a price brea
 Both gross gains disappear after the modeled costs. Removing the best round means sitting it out and recomputing later positions. Subtracting its profit would leave later sizes wrong. See the [rules and assumptions](replay/README.md) and [exact arithmetic](replay/example.py).
 
 These are constructed teaching cases. They establish no historical return, executable price or prospect of profit.
+
+## Run the full pipeline
+
+For the application, create an isolated Python 3.12 environment, then run the following commands from the repository root with that environment active.
+
+```sh
+cd outputs/crypto_consensus
+python -m pip install -r requirements.txt
+python main.py demo --json
+python -m unittest discover -s tests -t . -p "test_*.py"
+```
+
+The four-cycle demo uses synthetic observations. The application suite includes Windows-specific checks and JavaScript dashboard tests, so use Windows with Node.js for full coverage. [The application guide](outputs/crypto_consensus/README.md) explains the optional public-data monitor. It is separate from the offline examples.
+
+The public CLI blocks wallet operations and swap authorization. The underlying transaction modules are available for technical review. No trading keys, personal account records, raw provider datasets or wallet files are needed or included. Read the [release notes and attribution](docs/RELEASE.md) before exploring the desktop code.

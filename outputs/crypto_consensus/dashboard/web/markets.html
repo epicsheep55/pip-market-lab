@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090d12">
+  <meta name="color-scheme" content="dark">
+  <title>Pip • Markets</title>
+  <link rel="icon" href="/icon.svg">
+  <link rel="preload" href="/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/markets.css">
+  <script defer src="/markets.js"></script>
+</head>
+<body>
+<header>
+ <div class="wrap header">
+  <a href="/" class="brand" aria-label="Pip markets"><img src="/icon.svg" width="34" height="34" alt="">Pip</a>
+  <nav aria-label="Markets">
+    <a href="#markets" id="nav-markets"><i data-icon="market"></i>Markets</a>
+    <a href="#teams" id="nav-teams"><i data-icon="grid"></i>Teams</a>
+    <a href="#signals" id="nav-signals"><i data-icon="signal"></i>Signals<span id="newFlags" hidden></span></a>
+  </nav>
+  <div class="tools"><span class="badge"><i data-icon="eye"></i>Research only</span>
+    <a href="/wallet" class="wallet"><i data-icon="wallet"></i><span>Solana wallet</span><i data-icon="arrow"></i></a>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <div class="intro">
+  <div><h1 id="title">Markets</h1><p id="caption">Getting public market data…</p></div>
+  <div id="state" role="status"><span class="dot"></span><span id="status">Connecting</span></div>
+ </div>
+ <div id="sourceNotice" class="notice" hidden role="alert"></div>
+ <noscript><p>Enable JavaScript to see the latest public prices.</p></noscript>
+ <section id="marketsView">
+  <div id="majors" class="majors" aria-label="Major coins"></div>
+  <div class="explore">
+   <aside class="panel sidebar">
+     <div class="panelHead"><h2>Categories</h2><a href="#teams">Teams <i data-icon="right"></i></a></div>
+     <div id="filters" aria-label="Category filters"></div>
+   </aside>
+   <section id="marketCard" class="panel">
+    <div class="toolbar">
+     <div class="headText"><h2 id="marketTitle">Popular coins</h2><small id="matched"></small></div>
+     <div class="inputs">
+      <label class="search"><i data-icon="search"></i><input type="search" autocomplete="off" placeholder="Search all assets" aria-label="Search all assets" id="query" maxlength="45" spellcheck="false"><kbd>/</kbd></label>
+      <label class="sort"><i data-icon="sort"></i><select id="sort" aria-label="Sort assets">
+       <option value="default">Default order</option>
+       <option value="volume">24h volume</option>
+       <option value="support">Most YES</option>
+       <option value="up">24h gainers</option>
+       <option value="down">24h losers</option>
+       <option value="cost">Tight spread</option>
+       <option value="name">A to Z</option>
+      </select></label>
+     </div>
+    </div>
+    <div class="compactFilter"><label for="category">Category</label><select id="category"></select></div>
+    <div class="filterNote" id="filterNote"></div>
+    <div class="tableWrap">
+     <table id="marketTable">
+      <thead><tr><th>Asset</th><th>Price</th><th class="change">Past 24h</th><th class="hideMid">15m</th><th class="hideSm">24h volume</th><th class="hideMid">Spread</th><th>Checks</th><th class="chevron"></th></tr></thead>
+      <tbody id="rows"></tbody>
+     </table>
+    </div>
+    <div id="empty" class="empty" hidden></div>
+    <div class="pagination">
+     <small id="range"></small>
+     <div><button type="button" id="prev" aria-label="Previous page"><i data-icon="left"></i></button><small id="page"></small><button type="button" id="next" aria-label="Next page"><i data-icon="right"></i></button></div>
+    </div>
+   </section>
+  </div>
+ </section>
+ <section id="teamsView" hidden>
+  <div class="summary" id="deskMetrics"></div>
+  <div class="panelHead"><h2>Team reports</h2><span class="sub">One lead per voting team</span></div>
+  <div id="teams" class="teamGrid"></div>
+ </section>
+ <section id="signalsView" hidden>
+   <div id="signalMetrics" class="summary"></div>
+   <section class="panel scoreStudy" id="scoreStudy" aria-labelledby="studyTitle" hidden>
+    <div class="studyHead">
+     <div><h2 id="studyTitle">How did each vote count do?</h2><p id="studyScope"></p></div>
+     <div class="costChoice" role="group" aria-label="Illustrative total deduction for this comparison">
+       <span>Test cost</span>
+       <button type="button" data-bp="0" aria-pressed="false">0%</button>
+       <button type="button" data-bp="20" aria-pressed="true">0.20%</button>
+       <button type="button" data-bp="50" aria-pressed="false">0.50%</button>
+     </div>
+    </div>
+    <div class="scoreGrid" role="table" aria-label="Results by number of YES votes">
+     <div role="row" class="scoreRow scoreHead">
+       <span role="columnheader">Votes</span><span role="columnheader">Positive</span>
+       <span role="columnheader">Mean</span><span role="columnheader">Excl. best</span>
+     </div>
+     <div id="scoreRows" role="rowgroup"></div>
+    </div>
+    <div class="scoreContext">
+      <p id="costExample" aria-live="polite"></p>
+      <p id="costCaution"></p>
+    </div>
+   </section>
+   <div class="panel">
+     <div class="sectionHead"><div><h2>Observed signals</h2><p>Each team follows its first qualifying lead for at least 15 minutes. Only one new lead per team every 20 minutes.</p></div>
+      <label class="sort"><select id="signalTeam" aria-label="Filter signals by team"></select></label></div>
+     <div class="ledgerWrap" role="region" tabindex="0" aria-label="Signal history">
+       <table id="ledger"><thead><tr><th>Market</th><th>Flagged</th><th>Checks</th><th>First ask</th><th>Later bid</th><th>Change</th><th>vs BTC</th></tr></thead><tbody id="signals"></tbody></table>
+     </div>
+     <div id="noSignals" class="empty" hidden></div>
+     <p class="notes" id="timing"></p>
+   </div>
+ </section>
+ <section class="explain">
+  <div class="rule">
+   <i data-icon="shield"></i>
+   <div><h3 id="limitsTitle">Order size check</h3><p id="limits">The new teams only use public prices. They have no order access.</p></div>
+  </div>
+  <details id="method">
+   <summary>How it works <i data-icon="down"></i></summary>
+   <div class="method">
+    <div><h3>Coverage</h3><p>One row per asset from fresh public Binance USDT and USDC spot markets. The higher-volume pair is shown. Prices and volumes use the displayed quote currency. The public exchange list can include assets outside your region.</p>
+     <p>Categories use a curated symbol list. Unclassified listings can include tokenized shares, memes or other assets. Some symbols change over time. Launch reviews have a separate <a href="/wallet">Solana dashboard</a>.</p></div>
+    <div><h3>Research checks</h3><p>Nine teams use different liquidity, activity and volatility limits. Each runs twelve rules against a common price feed. Two more teams track reference and unclassified assets without voting.</p>
+     <p>A flag needs at least ten YES votes, complete readings and both risk checks. New pairs need at least 15 minutes of price history. These rules share inputs. A score is not a probability of profit.</p></div>
+    <div><h3>Price follow-up</h3><p>Each flag uses the starting ask and first observed bid 15 to 18 minutes later for the same pair. The change deducts an illustrative 0.20% from the later bid. Missing readings stay blank.</p>
+     <p>The BTC comparison uses the same quote currency and observation times within 30 seconds of the asset. An unmatched reference stays blank.</p>
+     <p>No orders are sent. The price comparison omits order size rules, availability, slippage, account deposits and actual fees. Nothing here changes your wallet.</p></div>
+   </div>
+  </details>
+ </section>
+</main>
+<footer class="wrap"><span>Public spot data · Binance</span><span id="cycle"></span><a href="/wallet">Wallet &amp; launches <i data-icon="arrow"></i></a></footer>
+<dialog id="detail" aria-labelledby="assetName">
+ <div class="drawerHead"><b>Market details</b><button id="close" aria-label="Close details" type="button"><i data-icon="close"></i></button></div>
+ <div id="detailBody"></div>
+</dialog>
+</body>
+</html>

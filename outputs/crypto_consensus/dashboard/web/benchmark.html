@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#090c10">
+  <meta name="referrer" content="no-referrer">
+  <title>Trading benchmark · Pip</title>
+  <link rel="icon" href="/icon.svg">
+  <link rel="stylesheet" href="/benchmark.css">
+  <script src="/benchmark.js" defer></script>
+</head>
+<body>
+<main>
+  <header><a class="brand" href="/"><img alt="" src="/icon.svg" width="32" height="32"> Pip</a>
+    <nav aria-label="Pip"><a href="/">Overview</a><a aria-current="page" href="/benchmark">Benchmark</a><a href="/funding">Funding</a></nav>
+  </header>
+  <div class="intro"><div><p class="overline">SOLANA &nbsp; / &nbsp; PERFORMANCE</p>
+    <h1>Trading benchmark</h1></div><span id="status" role="status">Checking the scanner</span></div>
+  <div class="panels">
+    <article class="actual">
+      <div class="row"><h2>Realized result</h2><span class="light" id="asof">No account data</span></div>
+      <div id="multiple" class="huge">—</div>
+      <p id="note">Waiting for locally verified account data.</p>
+      <dl>
+        <div><dt>First funded value</dt><dd id="capital">—</dd></div>
+        <div><dt>Realized profit or loss</dt><dd id="realized">—</dd></div>
+        <div><dt>Unrealized change</dt><dd id="unrealized">—</dd></div>
+        <div><dt>Wallet equity at last check</dt><dd id="equity">—</dd></div>
+      </dl>
+      <p class="small">The multiple tracks realized results against the first funded value. Deposits, withdrawals and open gains never count as profit. <strong>You can lose the entire balance.</strong></p>
+    </article>
+    <article class="activity">
+      <div class="row"><h2>Market activity</h2><span id="time" class="light">Waiting for data</span></div>
+      <div class="stats">
+        <div><span>Token reviews</span><b id="reviews">—</b></div>
+        <div><span>Risk vetoes</span><b id="vetoes">—</b></div>
+        <div><span>Vote approvals</span><b id="approvals">—</b></div>
+        <div><span>Finalized swaps on record</span><b id="fills">—</b></div>
+      </div>
+      <p class="small">The scanner can run without funds. A purchase needs 10 of 12 votes, both risk approvals, all required strategy checks and an authorized wallet. Local history shows up to 256 finalized swaps.</p>
+      <div class="shortcuts"><a href="#obsTitle">Review prices ↓</a><a href="#comparison">Compare a target ↓</a></div>
+    </article>
+  </div>
+  <section class="observations" aria-labelledby="obsTitle">
+    <div class="row"><h2 id="obsTitle">Prices after the market screen</h2><span id="obsTime" role="status" class="small">Checking saved quotes…</span></div>
+    <p id="obsStrategy">Last 24 hours · The first review with at least 7 of 9 market votes and all required market checks. Only reviews from the same strategy are compared.</p>
+    <div class="stats">
+      <div><span>Distinct reviews</span><b id="obsReviews">—</b></div>
+      <div><span>Tokens passing</span><b id="obsQualified">—</b></div>
+      <div><span>With a later quote</span><b id="obsFollowed">—</b></div>
+    </div>
+    <p id="obsLimit" hidden>Partial history. The saved records may cover less than 24 hours.</p>
+    <p id="obsEmpty" class="small">Reading local review history…</p>
+    <div id="obsRows" role="list" aria-label="Price changes after the first passing review"></div>
+    <p class="small">The screen counts the eight research and scanning roles plus Risk Gate. Size Calc, Sniper and Exit Manager vote separately. A purchase still needs 10 of 12 votes. Up to eight newest tokens appear here. The first and last quotes from the same pool 1–60 minutes later show how prices changed. Quotes alone cannot establish fills, fees or profit.</p>
+  </section>
+  <section id="openPlans" hidden>
+    <div class="row"><h2>Open position exit levels</h2></div>
+    <p class="small">Dollar amounts apply to the remaining units at their recorded cost. One risk unit (1R) is the planned 15% loss. The trailing stop can trigger earlier.</p>
+    <div class="table" tabindex="0" role="region" aria-label="Exit levels by token">
+      <table>
+        <thead><tr><th>Token</th><th>Cost</th><th>1R</th><th>Hard stop</th><th>Next target</th><th>Trail</th></tr></thead>
+        <tbody id="remaining"></tbody>
+      </table>
+    </div>
+    <p class="small">These are position values before a sale. Actual proceeds depend on the amount sold, available routes and costs. An open position has no automatic exit when the wallet session is off.</p>
+  </section>
+  <section class="plan">
+    <div class="row"><h2>Exit plan</h2><a href="https://github.com/Jakeschincariol/day-trader-skill" target="_blank" rel="noopener noreferrer">Day Trader skill ↗</a></div>
+    <p>Using the skill’s exit planner, one unit of risk (1R) is the distance from entry cost to the stop. This example starts at 100. Live position levels appear above only with fresh wallet data.</p>
+    <div class="levels">
+      <div><b>85</b><span>Stop · −1R</span></div>
+      <div><b>100</b><span>Entry cost</span></div>
+      <div><b>120</b><span>First sale · +1.33R</span></div>
+      <div><b>140</b><span>Second sale · +2.67R</span></div>
+    </div>
+    <p class="small">Pip aims to sell half of the remaining units at each target. After the first sale, a 10% trailing stop also applies. These are trigger levels. Partial sales, slippage, network costs, missed fills and liquidity affect the actual result.</p>
+  </section>
+  <section id="comparison" class="compare" aria-labelledby="compareTitle">
+    <div class="row"><h2 id="compareTitle">Stretch benchmark</h2><span class="pill">Comparison only</span></div>
+    <div class="model">
+      <div>
+        <div class="huge">40,000×</div>
+        <p id="example">An $8 start would need to reach $320,000. This is an illustration.</p>
+        <div class="slide"><label for="rounds">Trades in the comparison</label><output id="count" for="rounds">105</output></div>
+        <input id="rounds" type="range" min="20" max="1000" value="105" step="1">
+        <div class="row small"><span>20 trades</span><button type="button" id="reset">Reset to 105</button><span>1,000 trades</span></div>
+      </div>
+      <dl>
+        <div><dt>Net account gain per trade</dt><dd id="growth">—</dd></div>
+        <div><dt>Net gain on a 10% position</dt><dd id="ticketReturn">—</dd></div>
+        <div><dt>Average profit needed per trade</dt><dd id="average">—</dd></div>
+        <div><dt id="capLabel">Pip’s entry cap at an $8 start</dt><dd id="ceiling">$0.80</dd></div>
+      </dl>
+    </div>
+    <p class="small">The percentages assume identical results and reinvesting 10% of current equity on every trade. The dollar average divides the required profit by the trade count. Pip still caps each purchase at its original limit, including fees and rent. These numbers never change an order.</p>
+  </section>
+  <footer>The <a href="https://x.com/rgk_degen/status/2129535724789629262" target="_blank" rel="noopener noreferrer">original post</a> claims 105 trades. Its reported account growth is unverified. This comparison has no deadline, order controls or access to signing keys.</footer>
+</main>
+</body>
+</html>

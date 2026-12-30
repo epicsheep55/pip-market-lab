@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#090c10">
+  <meta name="referrer" content="no-referrer">
+  <title>Funding check · Pip</title>
+  <link rel="icon" href="/icon.svg">
+  <link rel="stylesheet" href="/funding.css">
+  <script src="/funding.js" defer></script>
+</head>
+<body>
+<main>
+  <header><a class="brand" href="/"><img src="/icon.svg" width="32" height="32" alt=""> Pip</a>
+    <nav aria-label="Pip"><a href="/">Overview</a><a href="/benchmark">Benchmark</a><a aria-current="page" href="/funding">Funding</a></nav>
+  </header>
+  <div class="top"><div><div class="kicker">SOLANA &nbsp; / &nbsp; $10 TOTAL LIMIT</div><h1>Will the transfer fit?</h1></div><span class="tag">Local calculator</span></div>
+  <p class="intro">Compare the amounts in your exchange preview with Pip’s limits. This calculator uses only the figures you enter. Nothing is saved or sent.</p>
+  <section class="profiles" aria-labelledby="profile-title">
+    <fieldset aria-describedby="profileHelp modeRisk">
+      <legend id="profile-title">Compare entry limits</legend>
+      <div class="choices">
+        <label>
+          <input type="radio" id="balance" name="profile" value="balance_no_pause" autocomplete="off" checked>
+          <span>Net balance <small>No account pause</small></span>
+        </label>
+        <label>
+          <input type="radio" id="fixed" name="profile" value="fixed" autocomplete="off">
+          <span>Fixed limits <small>$8.50 floor</small></span>
+        </label>
+      </div>
+    </fieldset>
+    <div class="explanation">
+      <p id="profileHelp">Pip sizes entries at 5% to 10% of the first confirmed wallet value after fees. Each position has its own stop rules. There is no account-wide drawdown pause.</p>
+      <p id="modeRisk">Changing this estimate cannot enable trades. Trading requires separate local confirmation. <strong>You can lose the entire balance.</strong></p>
+    </div>
+  </section>
+  <div class="layout">
+    <section aria-labelledby="calc-title">
+      <div class="row"><h2 id="calc-title">Binance preview</h2><button id="reset" type="button">Reset example</button></div>
+      <p class="note">The starting values are an example. Replace them with your current amounts, prices, <a href="https://www.binance.com/en/fee/cryptoFee" target="_blank" rel="noopener noreferrer">Solana fees and minimums</a>.</p>
+      <div class="cols">
+        <label>Available to spend in USD<input id="available" value="10.00" inputmode="decimal" autocomplete="off" maxlength="16"></label>
+        <label>Total cost in USD<input id="debit" value="9.75" inputmode="decimal" autocomplete="off" maxlength="16"></label>
+      </div>
+      <p class="hint">The spending limit is the smaller of your available funds and $10. Enter the full debit including conversions, test transfers and fees. Pip can’t trade directly with USDT.</p>
+      <div class="cols">
+        <label>Total USDC withdrawn<input id="cash" value="8.50" inputmode="decimal" autocomplete="off" maxlength="16"></label>
+        <label>Total SOL withdrawn<input id="gas" value="0.020" inputmode="decimal" autocomplete="off" maxlength="16"></label>
+      </div>
+      <p class="hint">Enter amounts before Binance deducts the fees. Include the test in the USDC total.</p>
+      <div class="cols">
+        <label>First USDC test<input id="test" value="2.00" inputmode="decimal" autocomplete="off" maxlength="16"></label>
+        <label>Price of SOL in USD<input id="solPrice" value="59.66" inputmode="decimal" autocomplete="off" maxlength="16"></label>
+      </div>
+      <details id="charges">
+        <summary>Fees, minimums and USDC price</summary>
+        <div class="cols">
+          <label>Fee per USDC send<input id="cashFee" value="0.30" inputmode="decimal" autocomplete="off" maxlength="16"></label>
+          <label>Fee per SOL send<input id="gasFee" value="0.001" inputmode="decimal" autocomplete="off" maxlength="16"></label>
+          <label>Minimum USDC send<input id="cashMin" value="2" inputmode="decimal" autocomplete="off" maxlength="16"></label>
+          <label>Minimum SOL send<input id="gasMin" value="0.01" inputmode="decimal" autocomplete="off" maxlength="16"></label>
+          <label>Price of USDC in USD<input id="cashPrice" value="0.9997" inputmode="decimal" autocomplete="off" maxlength="16"></label>
+        </div>
+      </details>
+      <p class="hint">Use zero for the first USDC test only when comparing a single USDC withdrawal. This estimate assumes one SOL withdrawal. Each extra withdrawal can add fees.</p>
+    </section>
+    <aside>
+      <section class="result" id="result" aria-live="polite" aria-atomic="true">
+        <div class="row"><h2 id="resultTitle">Estimated receipt</h2><span id="kind">Example</span></div>
+        <div id="equity" class="big">—</div>
+        <p id="range">Wallet limit $10.00 · No account pause</p>
+        <div class="bar" aria-hidden="true"><span id="fill"></span><i id="floorMarker" hidden></i></div>
+        <dl>
+          <div><dt>Spending limit</dt><dd id="limit">—</dd></div>
+          <div><dt>Withdrawal fees</dt><dd id="fees">—</dd></div>
+          <div><dt>Other costs in total</dt><dd id="extra">—</dd></div>
+          <div><dt id="spareLabel">Left in your spending limit</dt><dd id="spare">—</dd></div>
+          <div><dt>USDC received</dt><dd id="netCash">—</dd></div>
+          <div><dt>SOL received</dt><dd id="netGas">—</dd></div>
+          <div><dt id="cushionLabel">Account drawdown</dt><dd id="cushion">No account pause</dd></div>
+          <div class="entry"><dt>Minimum entry</dt><dd id="minimum">—</dd></div>
+          <div><dt>Position cap with costs</dt><dd id="order">—</dd></div>
+          <div><dt>Initial reserve</dt><dd id="reserve">—</dd></div>
+        </dl>
+        <div id="outcome"><h3 id="headline">Checking amounts</h3><ul id="reasons"></ul></div>
+      </section>
+    </aside>
+  </div>
+  <section class="caution">
+    <h2>Keep the money separate</h2>
+    <p>GMGN’s free API required $100 when checked. Its balance does not count toward the $10 wallet. Keep GMGN off for this setup.</p>
+    <p>Before funding, test recovery privately with an empty wallet and have the signing code independently reviewed. Always compare the full Solana address and network, required memo and net amounts. A test should arrive before any further transfer.</p>
+    <p>At least 0.01 SOL must arrive after withdrawal fees. Before each buy, the minimum entry plus a 0.00505 SOL reserve must fit within the position cap. Net balance also checks this at first funding.</p>
+    <p>Pip rechecks final costs before buying. An immediate sale must be quoted to recover at least 95% after network fees, before account rent. If adding rent could trigger the 15% stop, Pip rejects the trade. Stops can miss their target prices.</p>
+  </section>
+  <footer>Pip · Read-only funding check &nbsp; / &nbsp; No connection to your Binance account</footer>
+</main>
+</body>
+</html>

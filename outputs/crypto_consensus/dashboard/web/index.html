@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090c10">
+<meta name="color-scheme" content="dark">
+<title>Pip · Solana</title>
+<link rel="icon" href="/icon.svg">
+<link rel="preload" href="/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/app.css">
+<link rel="stylesheet" href="/decision_review.css">
+<script defer src="/decision_review.js"></script>
+<script defer src="/app.js"></script>
+</head>
+<body>
+<div class="shell">
+<header>
+  <div class="brand"><a href="#overview" aria-label="Pip overview"><img src="/icon.svg" width="34" height="34" alt="">Pip</a><button class="tag" data-open="wallet" aria-haspopup="dialog"><span id="mode" role="status">Checking</span></button></div>
+  <nav aria-label="Views">
+    <button data-view="overview" class="on" aria-pressed="true"><i data-icon="dashboard"></i>Overview</button>
+    <button data-view="workers" aria-pressed="false"><i data-icon="robot"></i>Agents</button>
+    <button data-view="checks" aria-pressed="false"><i data-icon="shield"></i>Checks</button>
+    <button data-view="history" aria-pressed="false"><i data-icon="history"></i>History</button>
+  </nav>
+  <div class="tools">
+    <button class="status-btn" data-view="checks" title="View evidence and system checks"><i class="led" id="healthLight"></i><span id="healthText">Connecting</span></button>
+    <button class="iconbtn" data-open="risk" title="Risk limits" aria-label="Risk limits" data-icon="settings"></button>
+    <button class="chatTrigger" id="askOpen" aria-haspopup="dialog" aria-controls="chatPanel"><i data-icon="spark"></i>Ask Pip</button>
+  </div>
+</header>
+<div class="notice" role="status" hidden id="notice"></div>
+<aside class="markets-return" aria-label="Market selection"><a href="/">← All markets</a><span>Solana wallet and launch reviews</span></aside>
+<main id="overview">
+  <section class="hero" aria-label="Wallet overview">
+    <svg class="pilot" viewBox="0 0 260 190" aria-hidden="true" focusable="false">
+<defs>
+ <linearGradient id="shell" x1=".12" y1=".09" x2=".83" y2=".88"><stop stop-color="#92ffe2"/><stop offset=".09" stop-color="#407a73"/><stop offset=".29" stop-color="#204445"/><stop offset=".6" stop-color="#142a32"/><stop offset=".9" stop-color="#0b151e"/><stop offset="1" stop-color="#398776"/></linearGradient>
+ <linearGradient id="rim" x1="0" y1="0" x2=".75" y2="1"><stop stop-color="#e0fff6"/><stop offset=".15" stop-color="#69ffd2"/><stop offset=".42" stop-color="#26514f"/><stop offset=".68" stop-color="#0a1519"/><stop offset=".83" stop-color="#1b5950"/><stop offset="1" stop-color="#62ffcf"/></linearGradient>
+ <linearGradient id="edge" x1=".5" y1="0" x2=".5" y2="1"><stop stop-color="#70ebc9"/><stop offset=".22" stop-color="#346d66"/><stop offset=".67" stop-color="#142d32"/><stop offset="1" stop-color="#58e3bc"/></linearGradient>
+ <linearGradient id="visor" x1=".3" y1="0" x2=".64" y2="1"><stop stop-color="#163137"/><stop offset=".35" stop-color="#061215"/><stop offset=".8" stop-color="#02090f"/><stop offset="1" stop-color="#141f27"/></linearGradient>
+ <linearGradient id="shine" x1="0" y1="0" x2=".6" y2=".8"><stop stop-color="#d4fff8" stop-opacity=".48"/><stop offset=".25" stop-color="#bcfff8" stop-opacity=".13"/><stop offset="1" stop-color="#d4fff8" stop-opacity="0"/></linearGradient>
+ <linearGradient id="pcb"><stop stop-color="#50ffce" stop-opacity="0"/><stop offset=".5" stop-color="#50ffce" stop-opacity=".5"/><stop offset="1" stop-color="#50ffce" stop-opacity="0"/></linearGradient>
+ <radialGradient id="ground"><stop stop-color="#40ffc7" stop-opacity=".55"/><stop offset=".43" stop-color="#1fe9a4" stop-opacity=".12"/><stop offset="1" stop-color="#26f8b5" stop-opacity="0"/></radialGradient>
+ <radialGradient id="eye"><stop stop-color="#dcfff4"/><stop offset=".72" stop-color="#68ffce"/><stop offset="1" stop-color="#2bfdba"/></radialGradient>
+ <filter id="blurLight" x="-120%" y="-120%" width="340%" height="340%"><feGaussianBlur stdDeviation="4"/></filter>
+ <g id="ledPair"><rect x="111" y="72" width="12" height="25" rx="6"/><rect x="153" y="72" width="12" height="25" rx="6"/></g>
+ <path id="spark" d="M0-5Q.7-.7 4 0Q.7.7 0 5Q-.7.7-4 0Q-.7-.7 0-5Z"/>
+</defs>
+<g fill="none" stroke="url(#pcb)" stroke-width=".9" opacity=".42">
+ <path d="M14 113h33l19-19h23M13 119h40l19-19h30M176 56h30l15-15h36M172 62h40l15-15h24M194 102h21l19 19h22"/>
+</g>
+<g fill="#53ffd1"><use href="#spark" x="58" y="70"/><use href="#spark" x="198" y="24" opacity=".74"/><use href="#spark" x="228" y="105" opacity=".75"/><circle cx="32" cy="106" r="1"/><circle cx="212" cy="78" r="1.3"/><circle cx="75" cy="126" r="1.6" opacity=".8"/><circle cx="83" cy="37" r="1"/></g>
+<ellipse cx="148" cy="150" rx="105" ry="22" fill="url(#ground)"/>
+<g stroke="#64ffd1" fill="none"><ellipse cx="148" cy="150" rx="53" ry="9" opacity=".54"/><ellipse cx="148" cy="150" rx="70" ry="13" opacity=".26"/><ellipse cx="148" cy="150" rx="93" ry="18" opacity=".15"/><ellipse cx="148" cy="150" rx="116" ry="24" opacity=".065"/></g>
+<path d="M79 151q5 9 65 12M179 140q18 2 21 9" fill="none" stroke="#8bffdd" stroke-linecap="round" stroke-width="1.4"/>
+<g class="floatHead">
+ <g transform="rotate(-9 146 80)">
+ <rect x="77" y="66" width="27" height="41" rx="13" fill="url(#edge)" stroke="#62bdab" stroke-width=".8"/>
+ <path d="M81 76v19" stroke="#66ffcf" stroke-width="2.5" stroke-linecap="round"/>
+ <path d="M86 85C86 49 105 34 140 34h11c36 0 55 16 55 52 0 32-20 46-56 46h-9c-38 0-55-16-55-47Z" fill="url(#shell)" stroke="url(#rim)" stroke-width="1.6"/>
+ <path d="M93 66c7-19 19-27 52-27 23 0 42 7 50 22-7-6-26-11-52-11-19 0-39 4-50 16Z" fill="url(#shine)"/>
+ <path d="M183 46c24 17 20 54 12 65" stroke="#7cd7c4" opacity=".35" fill="none" stroke-width=".8"/>
+ <rect x="194" y="67" width="21" height="41" rx="10" fill="url(#shell)" stroke="url(#edge)" stroke-width="1.3"/>
+ <rect x="202" y="71" width="13" height="33" rx="6.5" fill="url(#edge)" stroke="#78cfc3" stroke-width=".6"/>
+ <rect x="206" y="77" width="4.5" height="20" rx="2.25" fill="#0d2829"/>
+ <rect x="208" y="79" width="2" height="15" rx="1" fill="#58ffcd"/>
+ <path d="M91 84c0-24 16-31 45-31 31 0 52 5 52 31 0 24-18 33-51 33-30 0-46-8-46-33Z" fill="#070f15" stroke="url(#edge)" stroke-width="1.5"/>
+ <path d="M94 83c0-22 16-27 42-27 30 0 49 4 49 28 0 22-17 30-48 30-29 0-43-8-43-31Z" fill="url(#visor)" stroke="#498076" stroke-opacity=".45"/>
+ <path d="M96 83c1-19 13-24 38-24 19 0 34 0 43 10-15-3-27 0-39 4-15 5-26 12-42 10Z" fill="url(#shine)"/>
+ <path d="M102 69c5-5 14-8 23-8" stroke="#9ff7e6" stroke-opacity=".52" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+ <g class="eyeGlow"><use href="#ledPair" fill="#34ffc6" filter="url(#blurLight)" opacity=".8"/><use href="#ledPair" fill="url(#eye)"/></g>
+ <g fill="#44e4ac" opacity=".8"><circle cx="132" cy="124" r="1"/><circle cx="137" cy="124" r="1"/><circle cx="142" cy="124" r="1"/></g>
+ <path d="M114 127q24 9 57 0" stroke="url(#pcb)" stroke-width="3.5" filter="url(#blurLight)" fill="none"/>
+ </g>
+</g>
+</svg>
+
+    <div class="balance">
+      <button class="label" data-open="portfolio" title="Balance breakdown"><span id="capitalLabel">Budget limit</span> <span data-icon="info"></span></button>
+      <div class="money" id="balance">—</div>
+      <div class="change" id="pnl">Checking wallet…</div>
+      <button class="assetLine" id="assetLine" data-open="portfolio" hidden></button>
+    </div>
+    <div class="heroFoot">
+      <button data-open="portfolio"><small id="cashLabel">Available USDC</small><b id="cash">—</b></button>
+      <button data-open="portfolio"><small>Positions</small><b id="positions">—</b></button>
+      <button data-open="risk"><small>Entry with costs</small><b id="entrySize">—</b></button>
+      <button data-fills="open"><small>Fills <span data-icon="external"></span></small><b id="fillCount">—</b></button>
+    </div>
+  </section>
+  <section class="card chartCard" aria-label="Market chart">
+    <div class="bar">
+      <div class="chartTitle" id="chartTitle"></div>
+      <div class="chartControls">
+        <div class="seg" id="markets" aria-label="Price series"><button class="on" data-market="SOL" aria-pressed="true">SOL</button><button data-market="BTC" aria-pressed="false">BTC</button><button data-market="equity" aria-pressed="false">Wallet</button></div>
+        <div class="periods" aria-label="Chart range"><button data-range="1" aria-pressed="false">1H</button><button data-range="6" aria-pressed="false">6H</button><button data-range="24" aria-pressed="true" class="on">24H</button></div>
+      </div>
+    </div>
+    <div class="chartValue"><strong id="chartPrice">—</strong><span id="chartChange"></span><small id="chartSource"></small></div>
+    <div class="chart" id="chart" role="img" aria-label="Market price history"><div class="empty">Loading market data…</div></div>
+    <div id="chartAxis" aria-hidden="true"></div>
+  </section>
+  <section class="card shortlist" aria-label="Recent token scans">
+    <div class="bar sectionBar"><h2><i data-icon="scanning"></i>Latest scans</h2><button class="link" data-view="history">History <span data-icon="right"></span></button></div>
+    <div id="shortlist" aria-label="Select a candidate to see its ballot"></div>
+    <button id="lastPass" hidden>
+      <span>Most recent passing vote <b id="passToken"></b></span>
+      <time id="passWhen"></time><i data-icon="right"></i>
+    </button>
+    <div class="scanFoot">
+      <div class="scanTick"><i class="led" id="scanLed"></i><span id="cycleClock">Connecting to scanner</span><button class="plain" data-open="system" title="System status" aria-label="System status"><span data-icon="pulse"></span></button></div>
+      <div class="scanStats">
+        <button data-view="history" title="Lifetime reviews. View the latest 80."><small>All reviews</small><b id="sessionReviews">—</b></button>
+        <button data-view="history" data-filter="approval" title="Lifetime vote passes. View retained approvals."><small>All vote passes</small><b id="sessionPasses">—</b></button>
+        <button data-view="history" data-filter="veto" title="Lifetime vetoes. Filter the latest 80."><small>Vetoed</small><b id="sessionVetoes">—</b></button>
+      </div>
+    </div>
+  </section>
+  <section class="card arena" aria-label="Selected candidate votes">
+    <div class="arenaHead sectionBar">
+      <div class="heading"><h1><i data-icon="team"></i>Agent votes</h1><span class="rule">10 of 12 required</span></div>
+      <button class="agents" data-view="workers" title="See individual agent heartbeats"><span class="led warn"></span><span id="agents">Checking agents</span><span data-icon="right"></span></button>
+    </div>
+    <div id="ballotBoard"></div>
+    <div class="boardEnd">
+      <button class="link" id="ballotOpen" data-open="voters">All vote details <span data-icon="right"></span></button>
+      <button class="plain" data-open="wallet"><span id="voteLimit" hidden>9/12 max · </span><span id="entryStatus">Checking access</span></button>
+    </div>
+  </section>
+  <section id="lastBlock" class="lastBlock" hidden aria-label="Past wallet check">
+    <i class="blockIcon" data-icon="stop"></i>
+    <div><div class="blockOverline">Last wallet block <time id="blockTime"></time></div><strong id="blockTitle"></strong><span id="blockDetail"></span></div>
+    <button class="link" data-fills="open">Confirmed fills <span data-icon="right"></span></button>
+  </section>
+  <div class="strip">
+    <button class="profileLine" data-open="voters"><i data-icon="team"></i><span id="strategyLabel">Checking voting strategy</span><span data-icon="right"></span></button>
+    <button class="profileLine" data-open="risk"><i data-icon="shield"></i><span id="profileLabel">Checking risk profile</span><span data-icon="right"></span></button>
+    <div class="benchmarkLink"><a class="link" href="/benchmark" target="_blank" rel="noopener noreferrer">40,000× benchmark <i data-icon="external"></i></a><span>Comparison only</span></div>
+  </div>
+</main>
+<dialog class="chat" id="chatPanel" aria-labelledby="chatTitle">
+  <div class="modalHead">
+    <img src="/icon.svg" alt="" height="34" width="34">
+    <div><h2 id="chatTitle">Ask Pip</h2><small>Local session · Read only</small></div>
+    <button class="iconbtn" id="chatClose" aria-label="Close chat" data-icon="close"></button>
+  </div>
+  <div class="flow" id="flow" tabindex="0" aria-label="Bot activity">
+   <div id="messages" role="log" aria-live="polite" aria-label="Market session"></div>
+  </div>
+  <button id="jump" class="jump" hidden>Latest update ↓</button>
+  <div class="ask">
+    <div class="chips"><button data-ask="Why did you skip?">Why skip?</button><button data-ask="Can we reach 10/12?">Reach 10?</button><button data-ask="Show me the votes">Votes</button><button data-ask="How are we doing?">Performance</button><button data-ask="What are my risk limits?">Limits</button></div>
+    <form id="question"><input maxlength="200" id="prompt" type="text" aria-label="Ask Pip about the session" placeholder="Ask about a token or a decision…" autocomplete="off"><button type="submit" id="send" aria-label="Send question" data-icon="up"></button></form>
+  </div>
+</dialog>
+
+<section class="card roster" id="workers" hidden>
+ <div class="histHead"><div><h1>Voting agents</h1><small id="workerCaption">Checking individual heartbeats…</small></div>
+   <button class="agents" data-open="system"><i class="led warn" id="guardLight"></i><span id="observer">Supervisor</span><span data-icon="right"></span></button></div>
+ <div class="teamSummary">
+  <button data-open="wallet"><small>Wallet</small><b id="teamFunds">Checking</b><span id="teamMode">Session unverified</span></button>
+  <button data-view="checks"><small>Evidence</small><b id="teamEvidence">Checking</b><span id="teamGap">View coverage</span></button>
+  <button data-open="voters"><small>Latest reviews</small><b id="teamVotes">Waiting</b><span id="teamVeto">10 of 12 required</span></button>
+ </div>
+ <div id="agentGrid">
+  <section class="team research" aria-labelledby="researchTitle">
+   <div class="teamHead"><i data-icon="research"></i><h2 id="researchTitle">Research</h2><small id="count-research">Checking</small></div>
+   <div class="teamRoles" id="team-research"></div>
+  </section>
+  <section class="team scanning" aria-labelledby="scanningTitle">
+   <div class="teamHead"><i data-icon="scanning"></i><h2 id="scanningTitle">Scanning</h2><small id="count-scanning">Checking</small></div>
+   <div class="teamRoles" id="team-scanning"></div>
+  </section>
+  <section class="team execution" aria-labelledby="executionTitle">
+   <div class="teamHead"><i data-icon="execution"></i><h2 id="executionTitle">Execution</h2><small id="count-execution">Checking</small></div>
+   <div class="teamRoles" id="team-execution"></div>
+  </section>
+ </div>
+ <div class="bar rosterEnd"><p>Each role runs in a separate process. Rug Filter and Risk Gate can veto. The supervisor has no vote.</p>
+   <button class="link" data-open="voters">Latest votes<span data-icon="right"></span></button></div>
+</section>
+<section class="checks" id="checks" hidden aria-label="System and entry checks">
+ <div class="card monitorCard">
+  <div class="histHead"><div><h1>System checks</h1><small id="checkedAt">Waiting for a complete update</small></div>
+   <button class="link" data-open="system">System details <span data-icon="right"></span></button>
+  </div>
+  <div class="checkGrid">
+   <button data-open="system"><small>Guardian</small><b id="guardianStatus">Checking</b><span id="guardianInfo">Waiting for a heartbeat</span></button>
+   <button data-view="workers"><small>Voting processes</small><b id="processStatus">Checking</b><span id="processInfo">Waiting for the agents</span></button>
+   <button data-open="wallet"><small>Wallet session</small><b id="sessionStatus">Checking</b><span id="sessionInfo">Waiting for a report</span></button>
+  </div>
+ </div>
+ <section class="card deepReview" id="decisionReview" hidden></section>
+ <div class="checkCols">
+  <div class="card">
+   <div class="bar"><h2>Market votes</h2><button class="link" data-view="history">History <span data-icon="right"></span></button></div>
+   <p id="screenRule">At least seven of nine market checks must pass, including Rug Filter and Risk Gate. Size Calc, Sniper and Exit Manager also need a wallet. Entry requires 10 of 12 YES votes.</p>
+   <div id="marketChecks"></div>
+   <p id="checkTotal" class="checkTotal"></p>
+   <div class="checkRule">
+    <div class="bar"><h2>Account risk</h2><button class="link" data-open="risk">Limits <span data-icon="right"></span></button></div>
+    <p id="haltStatus">Checking the current policy</p>
+   </div>
+  </div>
+  <div class="card">
+   <div class="bar"><h2>Evidence coverage</h2><button class="link" data-open="sources">Setup <span data-icon="right"></span></button></div>
+   <p id="coverageCaption">Select a source to see the latest token checks and what is missing.</p>
+   <div id="evidenceChecks"></div>
+  </div>
+ </div>
+ <section class="card laterQuotes" aria-labelledby="laterTitle">
+  <div class="bar"><h2 id="laterTitle">What happened next?</h2><small id="laterSession">This scanner run</small></div>
+  <p id="laterIntro">Waiting for a wallet-sized review with both risk approvals and a two-way quote.</p>
+  <div id="laterStats" class="laterStats" hidden>
+   <div><small>Immediate quote gap</small><b id="laterGap">—</b><span>Median before network fees and account deposits</span></div>
+   <div><small>After 5 minutes</small><b id="laterFive">—</b><span id="laterFiveCount"></span></div>
+   <div><small>After 15 minutes</small><b id="laterFifteen">—</b><span id="laterFifteenCount"></span></div>
+  </div>
+  <details><summary>How to read these numbers</summary>
+   <p>The first eligible review for each token starts a check, even if the team rejected it. The quote gap compares the buy amount with the minimum immediate resale quote. A positive gap means the resale quote was lower. Quotes include slippage limits.</p>
+   <p>Price changes use the first fresh observation of the same pool in the following minute. Results appear after that minute closes. A missing price stays unknown. Prices can be easier to find for tokens Pip holds. These observations cannot establish what a sale would earn.</p>
+   <p>The checks reset on restart and cover up to 512 distinct tokens. Use History → Confirmed fills for actual trades.</p>
+  </details>
+ </section>
+</section>
+<section class="card history" id="history" hidden>
+ <div class="histHead"><div><h1>History</h1><small id="histCaption">Recent decisions on live prices</small></div>
+  <div class="seg"><button class="on" data-log="scans" aria-pressed="true">Decisions</button><button data-log="fills" aria-pressed="false">Confirmed fills</button></div></div>
+ <div class="histFilters"><input type="search" id="search" placeholder="Search symbol or mint" aria-label="Search symbol or mint"><select id="filter" aria-label="Filter decisions"><option value="all">All outcomes</option><option value="veto">Vetoed</option><option value="skip">Skipped</option><option value="market">Market checks met</option><option value="approval">Vote passed</option></select></div>
+ <div id="ledger"></div>
+</section>
+<footer><div><i class="led"></i> <span id="scanTime">Waiting for the first scan</span></div><button class="link" id="walletLink" data-open="wallet">Wallet status</button></footer>
+</div>
+<dialog id="sheet" aria-labelledby="modalTitle"><div class="modalHead"><h2 id="modalTitle"></h2><button class="iconbtn" aria-label="Close" id="close" data-icon="close"></button></div><div id="modalBody"></div></dialog>
+</body>
+</html>

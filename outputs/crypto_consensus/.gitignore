@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+runtime/
+wallet.json
+*.key
+*.pem
+data/telegram.jsonl
+data/observations.json
+.coverage
+.pytest_cache/
+.ruff_cache/
