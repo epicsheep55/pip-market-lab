@@ -1,0 +1,74 @@
+.filterBar,.filterCards,.futureGrid,.baseResults{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.filterBar{grid-template-columns:minmax(202px,305px) auto 1fr;align-items:end;gap:20px}
+#filterRule{appearance:auto;background:#10191f;border:1px solid #425865;border-radius:11px;font:inherit;font-size:14px;font-weight:750;width:100%;padding:9px 10px;color:var(--ink);min-height:45px}
+#filterRule:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.filterWhen{font-size:16px;line-height:1.42;font-weight:700;text-align:right;align-self:center}
+.baseResults{border-block:1px solid var(--line);margin:22px 0;padding:18px 0;grid-template-columns:repeat(4,minmax(0,1fr))}
+.baseResults div{padding-left:18px;border-left:1px solid var(--line)}
+.baseResults div:first-child{padding-left:0;border-left:none}
+.baseResults strong,.forecast strong{font-size:clamp(18px,2vw,22px);letter-spacing:-.03em;font-weight:750}
+.compareLabel{gap:6px;margin:0 0 14px}
+.filterNote,.compareLabel p,.forecast p,.future>p,.whole p,.missing>p:last-child{font-size:14px;line-height:1.55;color:var(--dim)}
+.filterCards.third{grid-template-columns:repeat(3,minmax(0,1fr))}
+.filterCard h3{font-size:19px;margin-bottom:6px}
+.filterChange{font-size:32px;line-height:1.18;letter-spacing:-.04em;font-weight:800}
+.filterCard .ledger{display:grid;grid-template-columns:1fr 1fr;gap:8px 22px;padding-block:15px}
+.filterCard .ledger div{display:grid;gap:4px;padding:0}
+.filterCard .ledger dd{font-size:16px;text-align:left}
+.future,.missing{margin:17px 0}
+.onlyLimit{font-size:12px;color:var(--gold);font-weight:bold}
+.future>p,.forecast>p,.missing>p:last-child{margin-top:8px}
+.futureGrid{gap:36px;margin:20px 0 14px;border-block:1px solid var(--line);padding:20px 0}
+.forecast h3{font-size:15px;color:var(--ink)}
+.forecast .row{gap:6px}
+.forecast p strong{font-size:15px;color:var(--ink)}
+.stripe{height:8px;position:relative;background:#24353e;border-radius:9px;margin:18px 2px 12px 0}
+.stripe i{display:block;height:100%;background:var(--blue);border-radius:inherit}
+.stripe b{position:absolute;top:-4px;width:2px;height:16px;background:var(--ink)}
+.whole{margin-top:16px;padding:6px 16px;border-left:3px solid var(--blue)}
+.whole strong{color:var(--blue);font-weight:800;font-size:14px}
+.whole p{margin-top:5px}
+.missing h3{margin-top:8px}
+@media(max-width:980px){
+ .filterCards.third .ledger{grid-template-columns:1fr}
+ .filterCards.third .ledger div{display:flex;align-items:baseline}
+ .filterCards.third .ledger dd{font-size:14px}
+ .filterBar{grid-template-columns:minmax(181px,270px) auto 1fr;gap:12px}
+ .filterWhen{font-size:14px}
+ .filterCard .ledger{gap:10px}
+ .filterCard .ledger dt{font-size:12px}
+}
+@media(max-width:800px){
+ .choices{gap:17px}
+ .choices a{font-size:13px}
+ .filterCards.third{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .filterCards.third .filterCard:last-child{grid-column:1/-1}
+ .filterCards.third .ledger{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .filterCards.third .ledger div{display:grid}
+ .filterCards.third .ledger dd{font-size:16px}
+}
+@media(max-width:680px){
+ .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+ .choices a{padding:13px 3px}
+ .choices span{display:inline;margin-right:6px;font-size:10px}
+ .filterBar,.baseResults{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .filterWhen{grid-column:1/-1;text-align:left;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;font-size:13px;gap:3px 12px}
+ .filterWhen .label{margin:0}
+ .baseResults{margin-top:16px}
+ .baseResults div{padding-left:0;border:none}
+ .filterCards,.filterCards.third,.futureGrid{grid-template-columns:minmax(0,1fr);gap:12px}
+ .futureGrid{gap:22px}
+ .forecast:last-child{padding-top:16px;border-top:1px solid var(--line)}
+ .compareLabel p,.future>p,.forecast p,.whole p,.filterNote{font-size:13px}
+ #filterRule{font-size:13px;min-height:46px;padding-inline:6px}
+ #filterGroup button{padding-inline:6px}
+ .filterChange{font-size:28px}
+ .filterCard .ledger{gap:10px 12px;padding:12px 0}
+}
+@media(max-width:445px){
+ .filterBar{grid-template-columns:1fr;gap:12px}
+ .filterWhen{gap:4px 6px}
+ .filterWhen>span{font-size:12px}
+}
+@media(max-width:367px){.choices span{display:none}.filterWhen{display:grid}.forecast .row strong{font-size:16px}}
+@media(forced-colors:active){.stripe{outline:1px solid CanvasText}.stripe i,.stripe b{background:CanvasText;forced-color-adjust:none}}

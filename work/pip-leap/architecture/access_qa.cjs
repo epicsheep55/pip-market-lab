@@ -1,0 +1,45 @@
+const {withBrowser}=require('../../pip-next-lab/lab.cjs')
+const path=require('node:path'),fs=require('node:fs'),assert=require('node:assert/strict'),{pathToFileURL}=require('node:url')
+const mode=process.argv[2], root=mode==='published'?path.resolve('../../../outputs/Pip-Leap/Access'):path.resolve('access/stage')
+assert.ok(['preview','published'].includes(mode))
+const url=pathToFileURL(path.join(root,'Access.html')).href
+async function test(b,w){
+ const c=await b.newContext({viewport:{width:w,height:w<700?861:1030},offline:true,locale:'en-US',serviceWorkers:'block'})
+ const p=await c.newPage(), errors=[],requests=[]
+ p.on('pageerror',e=>errors.push(e.message));p.on('console',e=>{if(e.type()==='error')errors.push(e.text().slice(0,160))})
+ p.on('request',r=>requests.push(r.url()))
+ p.setDefaultTimeout(7500)
+ await p.goto(url,{waitUntil:'load'});await p.evaluate(()=>document.fonts.ready);assert.deepEqual(errors,[])
+ const fit=async()=>assert.deepEqual(await p.evaluate(()=>Array.from(document.querySelectorAll('html,body,main,.wrap,.tiles,.panel,.tile,.cols,button,td,#focus,#bars,table')).filter(n=>n.clientWidth>0&&n.scrollWidth>n.clientWidth+2).map(n=>[n.tagName,n.className,n.clientWidth,n.scrollWidth])),[])
+ await fit()
+ if(process.argv.includes('shots')&&[1366,390].includes(w))await p.screenshot({path:path.resolve('access/test'+w+'.png')})
+ await p.locator('#votes summary').click()
+ assert.equal(await p.locator('#high tbody tr').count(),9)
+ for(const [key,n]of [['PYTH',4],['JUP',6],['RAY',6]]){
+    await p.locator('[data-set='+key+']').click()
+    assert.equal(await p.locator('#detail tbody tr').count(),n)
+    assert.ok((await p.locator('#explain').textContent()).startsWith(key))
+    assert.equal(await p.locator('[data-set='+key+']').getAttribute('aria-pressed'),'true')
+    await fit()
+ }
+ await p.locator('#pools summary').click()
+ await fit()
+ assert.ok((await p.locator('#ceiling').textContent()).startsWith('435 of 1,534'))
+ await p.locator('#ago').selectOption('cut10_5')
+ assert.ok((await p.locator('#ceiling').textContent()).startsWith('628 of 1,534'))
+ await fit()
+ for(const h of await p.locator('footer a').evaluateAll(es=>es.map(e=>e.getAttribute('href')))){
+  assert.equal(path.basename(h),h);assert.ok(fs.statSync(path.join(root,h)).isFile())
+ }
+ await p.locator('a[href="Notes.html"]').click()
+ assert.match(await p.title(),/Method and sources/)
+ await fit()
+ assert.equal(await p.locator('a[href^="https:"]').count(),12)
+ await p.locator('a[href="Access.html"]').click()
+ assert.equal(await p.locator('#high tbody tr').count(),9)
+ assert.deepEqual(errors,[])
+ assert.ok(requests.every(x=>x===url||x===pathToFileURL(path.join(root,'Notes.html')).href||x.startsWith('data:')))
+ console.log(w,'ok',requests.length)
+ await c.close()
+}
+withBrowser(async b=>{for(const w of [1366,390,1000,760,560,320])await test(b,w)}).catch(e=>{console.log(String(e.stack).slice(0,640));process.exitCode=1})

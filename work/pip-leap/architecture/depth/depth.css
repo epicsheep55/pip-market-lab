@@ -1,0 +1,47 @@
+.controls{gap:14px}
+.split{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:16px}
+.split .panel{min-width:0;margin:0}
+.scrub{margin:12px 0}
+#jumps{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}
+#jumps button{padding:3px;min-height:32px;font-size:11px;border-radius:8px}
+#matrix{margin:15px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center}
+#matrix .head{text-align:center;font-size:12px;font-weight:800}
+.via{color:#cab1ff}.direct{color:var(--blue)}
+#matrix button{min-height:50px;border-radius:10px;padding:8px 6px;font-weight:800;line-height:1.35}
+#matrix button[aria-pressed=true]{box-shadow:0 0 0 1px var(--mint);background:#133131;color:var(--ink)}
+#matrix .sym{padding-right:10px;font-weight:800;font-size:15px}
+#matrix small{font-size:11px;display:block;color:var(--muted);font-weight:600}
+#matrix .miss{font-size:13px;color:var(--muted)}
+.neutral{color:var(--muted)}
+.tag{padding:4px 9px;border:1px solid currentColor;font-size:11px;border-radius:20px;font-weight:700}
+#coin,#when{letter-spacing:-.03em;font-size:23px}
+#example .note{margin:8px 0}
+
+#example dl{font-size:14px;margin:10px 0 0}
+#example dl div{display:flex;flex-wrap:wrap;gap:4px 12px;padding:8px 0;justify-content:space-between;border-bottom:1px solid var(--rule)}
+#example dt{color:var(--muted)}
+#example dd{margin:0;font-variant-numeric:tabular-nums;font-weight:700}
+#example dl div.sum{font-size:18px;font-weight:800;border-bottom:0;padding-top:13px}
+#example dl div.sum dt{color:var(--ink)}
+#example #detailnote{font-size:13px;color:var(--muted);margin-top:9px}
+.legend{display:flex;gap:12px;font-size:13px;font-weight:800}
+#paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+#paths article{border-radius:13px;padding:13px 15px;background:#0a131d;border:1px solid #223548}
+#paths small{color:var(--muted)}
+#paths .line{font-size:14px;gap:5px}
+#paths .stat{margin-top:5px}
+.band{display:flex;align-items:center;height:8px;border-radius:3px;overflow:hidden;width:100%;background:#192e3e;margin:11px 0 7px}
+.band i{height:100%;display:block}
+.band i.via{background:#b992fe}.band i.direct{background:#90bfff}.band i.tie{background:#617788}
+.tile strong{font-variant-numeric:tabular-nums}
+#math p{max-width:910px}
+@media(max-width:1080px){#jumps{grid-template-columns:repeat(5,minmax(0,1fr))}.split{gap:11px}.split .panel{padding:16px}#paths .line{font-size:13px}}
+@media(max-width:830px){.split{grid-template-columns:minmax(0,1fr)}#paths{grid-template-columns:minmax(0,1fr)}.tile{padding:14px}.tile strong{font-size:24px}}
+
+@media(max-width:525px){#coin,#when{font-size:20px}#matrix{gap:5px}#matrix .sym{font-size:12px;padding-right:4px}#matrix button{font-size:13px;padding:7px 2px}
+#matrix small{font-size:10px}#matrix .miss{font-size:11px}.split .panel{padding:13px}
+.tile strong{font-size:22px}.tile span{font-size:12px}.tile small{font-size:12px}
+#example dl{font-size:13px}.tile{padding:10px 11px}#example dl div.sum{font-size:16px}
+#choices{gap:5px}#choices button{padding:7px}.controls label{display:grid;grid-template-columns:1fr;gap:4px;min-width:0;width:100%}.controls select{max-width:100%}
+#matrix .head{font-size:11px}
+}

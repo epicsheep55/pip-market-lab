@@ -21,6 +21,7 @@ from core.pipeline import Pipeline
 from core.storage import Busy, exclusive, locked, read, write
 from data.mock import strong
 from live.watch import WatchAccount
+from tests.guardian_child import hung_once as _hung_once
 
 
 class Offline:
@@ -53,19 +54,6 @@ def _offline_worker(state, run_id, interval, limit, watch):
 def _offline_supervisor(state, interval, limit, guardian_id):
     with patch.object(sv, "worker", _offline_worker), patch.object(sv, "HEARTBEAT", .15):
         guard._supervise(state, interval, limit, guardian_id)
-
-
-def _hung_once(state, interval, limit, guardian_id):
-    """Publish a single valid pulse and then stop making progress."""
-    with exclusive(state / "supervisor.lock"):
-        if (state / "first.json").exists():
-            (state / "STOP").touch()
-            return
-        pulse = dict(pid=os.getpid(), guardian_pid=os.getppid(), guardian_id=guardian_id,
-                     at=time.time(), state="running")
-        write(state / "first.json", pulse)
-        write(state / "supervisor.json", pulse)
-        time.sleep(30)
 
 
 class TemporaryState:
@@ -179,7 +167,11 @@ class GuardSafety(TemporaryState, unittest.TestCase):
 
         def wait_for_two_generations():
             try:
-                deadline = time.monotonic() + 45
+                # Two full launches plus one scan and the backoff after loss of
+                # the first supervisor. Only the observing test waits longer.
+                # The guardian still enforces the production heartbeat limits.
+                budget = 2 * guard.SILENCE + sv.SCAN_TIMEOUT + guard.MAX_BACKOFF
+                deadline = time.monotonic() + budget
                 while time.monotonic() < deadline:
                     time.sleep(.05)
                     g = read(self.state / "guardian.json")
@@ -214,7 +206,10 @@ class GuardSafety(TemporaryState, unittest.TestCase):
                     # by this test. No application accounts or PID lookups.
                     self.guard.disarm_path.unlink()
                     child.terminate()
-                raise TimeoutError("The isolated guardian did not recover")
+                raise TimeoutError(
+                    f"Expected two complete ballots in {budget:g}s. "
+                    f"Observed {len(observations)}, restarts {self.guard.restarts}."
+                )
             except BaseException as exc:
                 errors.append(exc)
             finally:

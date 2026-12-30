@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none';font-src data:;style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>Pip · Why we waited</title>
+<style>__STYLE__</style></head>
+<body>
+<header><div class="wrap top"><div class="brand"><i>P</i><b>Pip</b> / Trade decisions</div><span class="badge">Watch only · No orders</span></div></header>
+<main class="wrap">
+<div class="line"><div class="eyebrow">Solana · Recorded research</div><label for="period">Israel time <select id="period"></select></label></div>
+<h1>Why Pip waited</h1>
+<p class="lede" id="explain"></p>
+<div class="line filters" role="group" aria-label="Choose reviews">
+ <button data-mode="aligned" aria-pressed="true">Market strength</button>
+ <button data-mode="comparison" aria-pressed="false">Fewer signals</button>
+ <button data-mode="smart_flow" aria-pressed="false">Smart Money + Volume</button>
+ <button data-mode="all" aria-pressed="false">All reviews</button>
+</div>
+<p class="note" id="lens"></p>
+<section class="panel keyPanel" aria-labelledby="coreTitle">
+<div class="line"><div><div class="eyebrow">One reason per review</div><h2 id="coreTitle">What got in the way?</h2></div><span class="badge" id="market"></span></div>
+<div class="bodyGrid">
+ <div class="dough" aria-hidden="true" id="donut"><div><strong id="number"></strong><span>reviews</span></div></div>
+ <div id="reasons"></div>
+</div>
+<div id="selection" aria-live="polite"></div>
+<details><summary>See exact counts and overlaps</summary><div id="audit"></div></details>
+</section>
+
+<section class="panel" id="after"><div class="eyebrow">15 to 20 minutes later · Same pool</div>
+<div class="line"><h2>Did prices rise afterward?</h2><span class="badge">Before all costs</span></div>
+<p id="laterLine"></p>
+<div class="tiles" id="metrics"></div>
+<div class="band" id="movement" aria-hidden="true"></div>
+<div id="known"></div>
+<details><summary>How missing prices change the result</summary><p id="limits"></p>
+<p>Each group starts a new observation at most once per token in 30 minutes. We look for the first fresh price of the same pool 15 to 20 minutes later. A missing price stays unknown. No one had to buy the token to record this price. There is no guarantee we could have sold at that price.</p>
+</details></section>
+<section class="cols">
+<div class="panel"><div class="eyebrow">Original roster · All reviews</div>
+<h2>Would a better quote be enough?</h2>
+<p id="ceilingText"></p>
+<div id="upper"></div>
+<details><summary>How the vote ceiling works</summary>
+<p>Keep the original votes fixed, then generously count five seats as YES. These are Position Sizer, Sniper, Exit Manager, Risk Gate and Liquidity Warden. Count each seat once. Rug Filter still has to approve.</p><p id="hypothetical"></p>
+</details></div>
+<div class="panel"><div class="eyebrow">All reviews · Every stage</div>
+<h2>Why some checks never started</h2>
+<div id="chain"></div><p id="split"></p>
+<details><summary>Why totals can differ</summary>
+<p>When the same token appears twice in the same cycle, this study discards both copies. The price study keeps one. A quote that was skipped can appear as incomplete in a risk report. Here we separate earlier safety decisions from missing data and count overlapping route and price problems once.</p>
+</details></div>
+</section>
+
+<section class="panel footnote"><div class="eyebrow">What this can tell us</div><h2>Every purchase still needs a fresh check.</h2>
+<p>This is a separate analysis of public, watch-only records. The market-strength view reconstructs price, pool and holder conditions. Pip would have to build its own history during a wallet session. The chart uses reference estimates that can differ from prices for your order size. No approvals or money carry over.</p>
+<p id="periodNote"></p>
+<div class="keys"><a href="Summary.csv">Summary ↓</a> <a href="Review.json">Review data ↓</a> <a href="Intersection.md">Method</a> <a href="Readme.md">Verify the counts</a></div></section>
+<footer>Pip · Public evidence only · No wallet access</footer>
+</main><script>const records=__DATA__;</script><script>__JS__</script></body></html>

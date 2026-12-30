@@ -1,0 +1,4 @@
+#rate{max-width:382px;margin-top:15px}.space h2{max-width:100%}.seg{border-color:#577383}.seg button:focus-visible{position:relative;z-index:2}#waitMetrics strong{font-size:26px}#waitMetrics .small{margin:0}
+@media(max-width:810px){#waitMetrics strong{font-size:22px}}
+@media(max-width:400px){#waitMetrics strong{font-size:19px}}
+@media(max-width:380px){#waitMetrics>div,.evidence .triplet>div{display:grid;grid-template-columns:1fr}#waitMetrics strong,.evidence .triplet strong{grid-row:auto;grid-column:1}}

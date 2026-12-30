@@ -1,0 +1,30 @@
+.take{color:var(--blue);font-size:14px;padding:14px 17px;border-radius:14px;background:#142333;border:1px solid #23405b}.take span{font-size:13px;color:var(--muted)}
+.menu,.ledger,#clock,#map{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.menu label{font-size:13px;font-weight:700}
+select{display:block;width:100%;margin-top:6px;font-size:14px}
+#clock{grid-template-columns:repeat(7,minmax(0,1fr));gap:9px;margin:20px 0 12px}
+#clock button,#map button{padding:10px;font-size:14px}
+#clock small,#map span{display:block;font-size:12px;font-weight:600;margin-top:3px;color:var(--muted)}
+#clock button[aria-pressed=true] small,#map button[aria-pressed=true] span{color:#acf5de}
+#view{margin:28px 0 12px}
+#state{color:var(--gold);font-size:13px}
+#view p{margin:7px 0 17px}
+.ledger,#map{grid-template-columns:repeat(3,minmax(0,1fr));margin:18px 0}
+#map{grid-auto-flow:column;grid-template-rows:repeat(2,auto)}
+#map button{text-align:left;padding:14px 17px}
+#map b{font-size:19px;display:block;letter-spacing:-.02em}
+#map .minor{color:var(--muted);font-size:14px}
+.tile:last-child{border-color:#476f83;background:linear-gradient(145deg,#10232b,#111d2c)}
+.ledger strong{font-size:clamp(21px,2.7vw,35px);overflow-wrap:anywhere}
+#view .note,.note{margin:14px 0 0}
+.flow{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:5px;color:var(--muted);font-size:14px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.flow b{color:var(--ink)}
+.flow .gain{color:var(--mint)}.flow .loss{color:var(--red)}
+.flow:last-child{border:0}
+#detail[hidden]{display:none}
+#sample{overflow-wrap:anywhere}.take b{max-width:760px}
+#cent,#rounded{color:var(--blue)}
+@media(max-width:880px){.menu{grid-template-columns:repeat(2,minmax(0,1fr))}#map button{padding:12px}.ledger .tile{padding:15px}}
+@media(max-width:720px){#clock{grid-template-columns:repeat(4,minmax(0,1fr))}#map{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;grid-auto-flow:row}.ledger{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tile:last-child{grid-column:span 2}#map span{font-size:11px}#map b{font-size:16px}}
+@media(max-width:480px){.menu,#map{gap:9px}#clock{gap:6px}#clock button{padding:8px 2px;font-size:13px}#clock small{font-size:10px}.ledger .tile{padding:12px}#map button{padding:10px}select{font-size:12px;padding:8px 4px}.flow{font-size:13px}}
+@media(max-width:365px){.menu{grid-template-columns:minmax(0,1fr)}#map b{font-size:14px}.ledger strong{font-size:18px}}

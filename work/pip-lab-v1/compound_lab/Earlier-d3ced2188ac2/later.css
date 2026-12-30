@@ -1,0 +1,6 @@
+.milestone{background:#0d171d;border:1px solid var(--edge);border-radius:15px;padding:17px 19px;margin-top:20px}.milestone h3{font-size:17px;color:#cce5f4}.milestone p{margin-top:9px;color:#bbced8;font-size:14px;line-height:1.62}
+@media(forced-colors:active){.seg button[aria-pressed=true]:focus-visible,.choice button[aria-pressed=true]:focus-visible{outline:3px solid Highlight;outline-offset:2px;text-decoration:underline}.seg button[aria-pressed=true],.choice button[aria-pressed=true]{font-weight:900}}
+#rate{max-width:382px;margin-top:15px}.space h2{max-width:100%}.seg{border-color:#577383}.seg button:focus-visible{position:relative;z-index:2}#waitMetrics strong{font-size:26px}#waitMetrics .small{margin:0}
+@media(max-width:810px){#waitMetrics strong{font-size:22px}}
+@media(max-width:400px){#waitMetrics strong{font-size:19px}}
+@media(max-width:380px){#waitMetrics>div,.evidence .triplet>div{display:grid;grid-template-columns:1fr}#waitMetrics strong,.evidence .triplet strong{grid-row:auto;grid-column:1}}

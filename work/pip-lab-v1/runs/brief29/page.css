@@ -1,0 +1,68 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f4f7fb;--quiet:#a9b7cc;--light:#d0dae9;--line:#293346;--green:#63ecc2;--red:#ff9685;--navy:#0b111d}
+body{margin:0;background:#080d16;color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,main{width:min(960px,92%);margin-inline:auto}
+header,header strong,.line,footer,.split,.receipt div,.numbers,.chooser{display:flex;align-items:center}
+header{height:74px;gap:22px;border-bottom:1px solid var(--line);font-size:14px;color:var(--quiet)}
+header strong{font-size:23px;gap:5px;color:var(--ink);letter-spacing:-.8px}
+svg,em,.up,.eyebrow{color:var(--green);font-style:normal}
+.badge{margin-left:auto;border:1px solid #3c485f;border-radius:20px;padding:4px 12px;color:var(--light);font-size:13px}
+.intro{padding:44px 4px 30px;max-width:790px}
+h1,h2,p{margin:0}
+h1,h2{letter-spacing:-.04em;line-height:1.13}
+h1{font-size:clamp(36px,5.7vw,55px);margin:12px 0 15px}
+h2{font-size:clamp(22px,2.9vw,26px);letter-spacing:-.022em}
+p{color:var(--light)}strong,b{color:var(--ink)}
+.intro>p:last-child{font-size:clamp(17px,2.3vw,20px);max-width:745px}
+.card{background:#101827;border-radius:20px;padding:clamp(18px,3vw,30px);border:1px solid #243045}
+.eyebrow,.caption{font-size:12px;font-weight:650;letter-spacing:.105em;text-transform:uppercase}
+.line,.split,footer,.receipt div,.numbers{justify-content:space-between;gap:12px}
+.quiet,.tiny,.steps span,.steps small,footer p{font-size:14px;color:var(--quiet)}
+.steps,.body,.two{display:grid;gap:16px}
+.steps{grid-template-columns:repeat(4,1fr);margin:24px 0}
+.steps>div{border-left:1px solid #344059;padding:0 0 0 20px}
+.steps>div:first-child{border-left:0;padding:0}
+.steps b{display:block;font-weight:600;font-size:clamp(27px,4.4vw,37px);line-height:1.2;letter-spacing:-.035em;margin:5px 0}
+.down{color:var(--red)}
+.split{border-top:1px solid var(--line);padding-top:18px;margin-bottom:8px}
+.track{height:7px;flex:1;max-width:53%;background:var(--red);border-radius:4px;overflow:hidden}
+.track i{display:block;width:46.79245283%;height:100%;background:var(--green);border-right:3px solid #101827}
+.price,.two{margin-top:18px}
+.eyebrow+h2{margin-top:8px}
+.why{margin:10px 0 17px;max-width:690px}
+.chooser{background:#070d18;border-radius:12px;padding:4px;width:fit-content;gap:4px}
+button{font:600 15px/1.25 "Segoe UI",system-ui,sans-serif;cursor:pointer;color:#c8d5e8;background:transparent;min-height:44px;padding:7px 21px;border:0;border-radius:9px}
+button[aria-pressed=true]{background:#c4f8e9;color:#06281e}
+button:hover{box-shadow:inset 0 0 0 1px var(--green)}
+button:focus-visible,a:focus-visible{outline:3px solid #9abcff;outline-offset:3px}
+.body,.two{grid-template-columns:1fr 1fr}
+.body{margin:18px 0}
+.demo,.receipt{background:var(--navy);border-radius:14px;padding:22px;min-width:0}
+.caption{color:#a9b9cf;margin-bottom:12px;letter-spacing:.065em}
+.numbers{justify-content:flex-start;gap:20%;margin-bottom:12px}
+.numbers span{font-size:14px;color:var(--quiet)}
+.numbers b{display:block;font-size:28px;letter-spacing:-.03em}
+.tiny{margin-top:12px}
+.receipt div{color:var(--light);padding:5px 0}
+.receipt b{white-space:nowrap;font-size:18px}
+.receipt .total{border-top:1px solid var(--line);padding-top:12px;margin-top:10px}
+.receipt .end{font-weight:600;color:var(--ink);padding:0;font-size:19px}
+.end b{font-size:32px;letter-spacing:-.04em}
+article p:not(.eyebrow){margin:12px 0}
+a{display:inline-flex;gap:8px;align-items:center;min-height:36px;text-decoration:none;color:#a4cdfd;font-size:15px;font-weight:600}
+a:hover{text-decoration:underline}footer{margin:20px 0 36px}
+@media(max-width:790px){
+.line,.split{display:block}.line .quiet{display:block;margin-top:6px}
+.track{width:100%;max-width:none;margin-top:9px}
+.steps{grid-template-columns:1fr 1fr}.steps>div:nth-child(odd){padding:0;border:0}
+.body,.two{grid-template-columns:1fr}.numbers{gap:16%}.demo,.receipt{padding:18px}
+}
+@media(max-width:530px){body{font-size:15px}.hide{display:none}header{height:62px;gap:12px;font-size:13px}.intro{padding:28px 0 22px}
+.eyebrow{letter-spacing:.055em;font-size:11px}.steps span,.steps small{font-size:13px;display:block}
+.steps{gap:16px 8px;margin:17px 0}.steps>div{padding-left:12px}
+button{padding:8px 9px;font-size:14px;flex:1}.chooser{width:100%}
+.demo,.receipt{padding:14px}.numbers b{font-size:24px}.receipt div{font-size:14px}.receipt b{font-size:16px}.end b{font-size:28px}
+footer{display:block}footer a{margin-top:8px}.badge{font-size:12px;padding:4px 9px}.caption{letter-spacing:.04em}
+}
+@media(max-width:359px){header>span:nth-child(2){display:none}.card{padding:15px}.steps>div{padding-left:8px}.steps small,.steps span{font-size:12px}.numbers{gap:12%}}
+@media print{body{print-color-adjust:exact}.card{break-inside:avoid}}

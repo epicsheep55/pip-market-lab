@@ -10,6 +10,19 @@ Pip Market Lab is a source release for technical review. The application keeps t
 - Example balances, mint identifiers and social test identities were reviewed and replaced with fictional fixtures where necessary. The repository contains public protocol constants and test vectors. Do not use test vectors as credentials.
 - The source tree excludes private configuration, account records, local paths to user data, wallet backups, authentication material, trading logs, raw third-party datasets, provider replies, browser profiles and local evidence archives. Generated builds, virtual environments, dependency caches and duplicate installation copies stay outside the repository.
 
+## What runs independently
+
+| Component | Inputs and scope |
+| --- | --- |
+| [Browser walkthrough](../demo/) | Four scripted ballots and a controllable quote age. No network. |
+| [Command-line tutorial](../demo.py) | Supplied findings passed to the Python voting engine. |
+| [Application](../outputs/crypto_consensus/) | Four synthetic cycles by explicit demo command. The optional monitor uses network feeds. |
+| [Portfolio replay](../replay/) | Two synthetic cases with costs and a best-round omission. |
+| [Research package](../outputs/Pip-Research-Lab/research/) | Portable calculations with anonymous inputs and a replacement for the workstation-specific sampler. |
+| [Research archive](../work/) | Original study code and tests. Only the [specified subset](RESEARCH.md) has a self-contained recipe here. |
+
+The repository starts from a curated snapshot. Commit history begins with publication, so it cannot reconstruct private work sessions, intermediate installations or historical data. The standalone lab uses injected functions and new fictional fixtures where the original installation needed local services. Raw market histories, broker exports, private task boards and third-party source packages have not been distributed.
+
 ## Attribution
 
 The project is an original, AI-assisted implementation. The role structure and the fictional ballot exercise draw on the FLIP12 walkthrough by @gobi_automates, [a public comparison](https://x.com/rugikkk/status/2125600749736411502), [RGK’s description](https://x.com/rgk_degen/status/2129535724789629262) and the [SebAI guide](https://www.scribd.com/document/1106971580/SebAI-Grok-AI-Trading-Bot-Guide). Their private source, transactions and reported returns have not been independently verified. Third-party videos, guides and trading histories are excluded.

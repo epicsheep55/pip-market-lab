@@ -1,0 +1,53 @@
+:root{color-scheme:dark;--bd:#283747;--hint:#afc4d6;--ink:#f4f9ff;--a:#60dfbe;--b:#85b4fd;--c:#ffbd78;--d:#ffa1a8;--e:#9aabbe}
+*{box-sizing:border-box}
+body{background:#090f17;margin:0;color:var(--ink);font:16px/1.5 system-ui,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,dl,dd{margin:0}
+header{padding:17px 0;border-bottom:1px solid var(--bd);margin-bottom:36px;background:#0d1620}
+.wrap{max-width:1090px;width:94%;margin:auto}
+.line,.mark,.resources{display:flex;align-items:center;justify-content:space-between;gap:13px;flex-wrap:wrap}
+.mark{font-size:19px;font-weight:680;gap:9px}.mark span{font-size:15px;font-weight:520;color:var(--hint)}.mark b{display:grid;place-items:center;background:var(--a);border-radius:10px;height:33px;width:33px;color:#0b2621;font-size:21px}
+.status{font-size:13px;padding:5px 11px;background:#173230;border-radius:99px;color:var(--a)}
+p{color:#cad8e8;margin-top:11px}
+.label{font-size:12px;font-weight:680;color:var(--a);text-transform:uppercase;letter-spacing:.13em}
+h1{font-size:clamp(32px,4.65vw,53px);line-height:1.11;letter-spacing:-.045em;margin:10px 0 0}
+h2{font-size:22px;line-height:1.2;letter-spacing:-.028em}h3{font-size:17px;font-weight:630}
+.intro{font-size:clamp(16px,1.75vw,19px);max-width:830px;margin-bottom:23px}
+.box{border-radius:20px;border:1px solid var(--bd);background:#111b28;padding:clamp(15px,2.5vw,25px);min-width:0;margin-bottom:17px}
+main>section.box{background:radial-gradient(ellipse at top left,#172e38,transparent 62%),#111b28}
+.small,label,article span,footer,#tokens{font-size:14px;color:var(--hint)}
+label{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+button,select{font:inherit;color:#e0edfd;background:#0a141e;border:1px solid #344a5c;padding:10px 14px;border-radius:11px;cursor:pointer;max-width:100%}
+select{padding:10px 11px;min-height:42px}
+button{font-size:15px;min-height:45px}
+button[aria-pressed=true]{background:var(--a);border-color:var(--a);color:#082720;font-weight:670}button:hover{border-color:var(--a)}
+select:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+#scenarios,.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:19px}
+.grid{margin-top:12px}article,.chart{background:#0c1521;border:1px solid #2a3c4b;border-radius:14px;padding:clamp(13px,2.05vw,20px)}
+strong{display:block;font-size:clamp(30px,3.55vw,47px);line-height:1.16;margin:6px 0;letter-spacing:-.03em}
+article p{margin:0}#delayed{color:var(--b)}#lost{color:var(--c)}#kept{color:var(--a)}
+.chart{margin:12px 0}
+.bar{display:flex;width:100%;height:12px;border-radius:9px;overflow:hidden;background:#233245;margin:14px 0}
+.bar span{display:block}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:4px 26px}
+dl>div{display:flex;gap:6px;align-items:baseline;justify-content:space-between;font-size:14px;color:#c0d1e0}
+dt:before{display:inline-block;content:"";height:9px;width:9px;background:var(--color);border-radius:2px;margin-right:8px}
+dd{color:var(--ink);font-weight:640}
+#meaning{padding-top:11px;border-top:1px solid var(--bd);font-size:15px}
+#verdict{font-weight:570;color:var(--a)}.cols{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+summary{cursor:pointer;font-size:17px;font-weight:640}
+a{color:var(--a);text-underline-offset:4px}
+.resources{justify-content:start;gap:12px 21px;margin-top:20px}
+footer{padding-bottom:35px}
+@media(max-width:760px){
+ .cols{display:block}.grid{gap:7px}dl{grid-template-columns:1fr}#scenarios{gap:7px}
+ button{padding:10px 7px;font-size:14px}
+}
+@media(max-width:600px){
+ header{margin-bottom:23px}.intro{margin-bottom:16px}.top{gap:10px}
+ #scenarios,.grid{grid-template-columns:1fr}
+ button{min-height:44px}
+ article{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 8px}
+ article p{grid-column:1}strong{grid-area:1/2/3/3;font-size:29px;margin:0}
+ .mark{gap:7px}.mark span{font-size:14px}.status{font-size:12px;padding:4px 8px}
+}
+@media(forced-colors:active){button[aria-pressed=true]{outline:3px double Highlight}}

@@ -1,0 +1,137 @@
+.snapshot{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center}.snapshot .stamp{display:none}
+@media(forced-colors:active){.bar,.funnel>div:before,.spot,#pages a[aria-current]:after{forced-color-adjust:none}
+#pages a[aria-current],#marketPick [aria-pressed=true]{outline:2px solid Highlight;border:1px solid Highlight}
+#pages a[aria-current]:focus,#marketPick [aria-pressed=true]:focus{outline-offset:5px}
+.funnel>div>b,.funnel>div>span{background:Canvas;color:CanvasText}}
+.sr{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden;white-space:nowrap}
+#pages{display:flex;gap:25px;border-bottom:var(--line);margin-bottom:23px}
+#pages a{padding:9px 2px 13px;position:relative;color:var(--muted);font-size:14px;text-decoration:none;font-weight:720}
+#pages a[aria-current],#pages a:hover{color:var(--a)}
+#pages a[aria-current]:after{content:'';height:2px;position:absolute;left:0;right:0;bottom:-1px;background:var(--a);border-radius:3px}
+.controls{display:grid;grid-template-columns:1fr 1.1fr 1.1fr;gap:16px}
+.controls>div,.pairStats>div,.duo>div,.score>div{min-width:0}.controls select{background-color:var(--card)}
+.spot{display:inline-block;width:9px;height:9px;vertical-align:1px;background:var(--a);border-radius:50%;margin-right:7px}
+.spot.alt{background:transparent;border:2px solid var(--sky);border-radius:1px}
+.canvas{background:linear-gradient(162deg,#182327 0,#141a1f 35%,var(--card) 75%);padding:23px 25px}
+.above .kicker{margin:0}
+.score,.readings{display:grid;grid-template-columns:1.06fr 1fr .91fr 1fr;align-items:end;gap:20px}
+.score{padding:18px 0 23px;border-bottom:var(--line)}
+.score small,.readings small,.readings b,.readings span,.pairStats b,.pairStats span,.pairStats small{display:block}
+.score small{margin-top:3px;line-height:1.45}
+.score .num,.score .huge{margin-top:5px}
+#end{font-size:clamp(30px,3vw,36px)}
+.score .num{font-size:clamp(22px,2.55vw,30px)}
+.cHead{padding:17px 0 6px}
+#leg,.toggle,.chartLegend{font-size:13px;font-weight:690}
+#leg{gap:7px 20px;justify-content:flex-start;flex:1;min-width:235px}
+#leg>span{color:var(--muted)}
+.toggle{display:flex;cursor:pointer;align-items:center;gap:8px;min-height:28px}.toggle input{margin:0;width:16px;height:16px}
+.chart{display:block;position:relative}
+.chart svg{display:block;width:100%;height:clamp(228px,23.2vw,281px);touch-action:pan-y;cursor:crosshair;overflow:visible}
+.chart text{font:620 11px Manrope,Arial,sans-serif;fill:var(--dim)}
+#description{color:var(--muted);font-size:13px;line-height:1.45;min-height:20px}
+.dateControl{display:grid;grid-template-columns:36px minmax(50px,1fr) 36px 125px;align-items:center;gap:12px;margin:13px 0 18px}
+.dateControl button{padding:0;font-size:22px;min-height:34px;line-height:1;border-radius:8px}
+.dateControl button:disabled{opacity:.52;cursor:default}
+.dateControl select{font-size:13px;margin:0;min-height:36px;padding:4px 9px}
+.dateControl input{width:100%;margin:0;height:30px;cursor:pointer}
+.readings{padding-top:16px;border-top:var(--line);align-items:start}
+.readings span,.pairStats span{font-size:13px;color:var(--muted);font-weight:640}
+.readings b{font-size:19px;letter-spacing:-.02em}
+.readings small{font-size:12px}
+.paircols,.duo,.pairStats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.paircols>.card{padding:24px}
+#why{font-size:23px}
+.ledger{border-collapse:collapse;width:100%;margin:11px auto 16px}
+th,td{font-size:13px;line-height:1.45;color:var(--ink);font-weight:750;text-align:right;border-bottom:var(--line);padding:9px 0 9px 7px}
+th{font-weight:610;color:var(--muted)}
+th:first-child{text-align:left;padding-left:0}
+thead th{font-size:12px}th .spot{width:7px;height:7px}
+.notes .ledger td,.notes .ledger th{text-align:left}
+.introBox{background:radial-gradient(ellipse 100% 80% at 0 0,#18312d66,transparent),var(--card)}
+.pairStats{margin:.35rem 0}.pairStats b{margin:4px 0 8px}
+.pairStats small{line-height:1.5}
+.lines{font-size:14px}
+.lines>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:var(--line);padding:.64em 0}
+.lines+p{margin-top:14px}.lines dd{color:var(--ink);font-weight:750;text-align:right}
+.bar{display:flex;height:18px;border-radius:6px;gap:0;overflow:hidden}
+.bar i{background:var(--a)}#barCash{background:var(--sky)}#barLock{background:var(--gold)}
+.chartLegend{margin-top:9px;gap:6px}
+.gap{margin-top:16px}
+.marketGrid{display:grid;grid-template-columns:minmax(360px, .85fr) minmax(0,1.3fr);gap:20px}
+#marketPick{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
+#marketPick button{display:block;line-height:1.45;text-align:left;padding:14px;min-height:96px;min-width:0}
+#marketPick span{display:block;color:#bcc7cd;font-size:14px;margin-top:8px;font-weight:570}
+#marketPick [aria-pressed=true] span{color:#b1e4ce}
+.marketDetail .kicker{margin-bottom:15px}
+.marketDetail p{margin-top:13px}
+.workGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.workGrid>div{display:flex;flex-direction:column;gap:12px;padding:18px;border:var(--line);border-radius:13px;background:#10151a;font-size:14px}
+.workGrid p{margin-top:0}
+.workGrid a{margin-top:auto;font-size:13px}
+.funnel{display:grid;gap:8px}
+.funnel>div{display:grid;grid-template-columns:70px auto;align-items:center;gap:5px;border:var(--line);border-radius:9px;padding:10px 13px;position:relative;overflow:hidden}
+.funnel>div:before{content:'';position:absolute;inset:0 auto 0 0;width:var(--w);background:#20413a}
+.funnel b,.funnel span{position:relative;z-index:1}
+.funnel b{font-size:20px;letter-spacing:-.035em}.funnel span{font-size:14px;color:#d7e6e3}
+.funnel>div:last-child b{color:var(--gold)}
+@media(max-width:970px){
+ .score,.readings{gap:13px}
+ #end{font-size:26px}.score .num{font-size:23px}
+ .score small{font-size:12px}.score .sub{font-size:12px}
+ .paircols>.card{padding:19px}
+ .marketGrid{grid-template-columns:340px minmax(0,1fr)}
+ #marketPick button{padding:10px;min-height:102px}
+ .workGrid{gap:9px}
+}
+@media(max-width:800px){
+ .controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .controls>div:first-child{grid-column:1/-1}
+ .controls select{font-size:13px}
+ .paircols,.marketGrid,.workGrid{grid-template-columns:minmax(0,1fr)}
+ #marketPick{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .score,.readings{grid-template-columns:1fr 1fr;gap:18px}
+ .canvas{padding:18px}
+ #pages{gap:18px}
+ .chart svg{height:235px}
+}
+@media(max-width:650px){
+ #pages{display:grid;grid-template-columns:repeat(6,1fr);border:0;gap:6px;margin-bottom:18px}
+ #pages a{display:flex;justify-content:center;align-items:center;grid-column:span 2;text-align:center;min-height:38px;padding:6px 2px;font-size:13px;border:var(--line);border-radius:9px}
+ #pages a:nth-child(n+4){grid-column:span 3}
+ #pages a[aria-current]{color:var(--a);background:#183129;border-color:#40695c}
+ #pages a[aria-current]:after,.top .stamp{display:none}
+ .snapshot .stamp{display:flex;font-size:11px}.title{gap:9px}.title .tag{font-size:10px}.title h1{font-size:28px}
+ .paircols>.card,.canvas{padding:16px}
+ .above{gap:3px}.above .sm{font-size:11px}
+ .score{padding-block:14px;gap:15px 11px;align-items:start}
+ .score .num,#end{font-size:clamp(19px,5.4vw,26px);margin-top:3px}
+ .score small{line-height:1.42;font-size:11px}
+ .cHead{padding-top:10px;gap:7px}
+ #leg,.toggle{font-size:12px;min-width:0}.toggle{width:100%}
+ #leg{flex-direction:column;align-items:flex-start;gap:5px}
+ .chart svg{height:218px}
+ .chart text{font-size:10px}.readings span,.readings small{font-size:12px}
+ .readings b{font-size:16px}.readings{gap:14px 8px}
+ #description{font-size:12px}
+ .dateControl{grid-template-columns:31px minmax(32px,1fr) 31px 102px;gap:6px}
+ .dateControl select{font-size:12px;padding-inline:5px}
+ #marketPick{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ #marketPick button{font-size:13px;min-height:71px}
+ #marketPick button span{font-size:12px;margin-top:4px}
+ .pairStats,.duo{gap:9px}.pairStats .num{font-size:21px}
+ .ledger td,.ledger th{font-size:12px}
+ .notes .ledger td,.notes .ledger th{font-size:11px;padding:8px 3px}
+ .lines{font-size:13px}
+}
+@media(max-width:415px){.top{gap:8px 17px}.nav{gap:14px}.nav a{font-size:12px}.controls select{padding-inline:7px;font-size:12px}
+ .duo select{padding-inline:5px;font-size:13px}.notes .ledger th:nth-child(1){width:20%}
+ .pairStats .num{font-size:19px}
+ .score .sub,.readings span{font-size:11px}
+}
+@media(max-width:354px){.title h1{font-size:25px}#pages a{font-size:12px}.card,.paircols>.card,.canvas{padding:12px}
+ .ledger td,.ledger th,.notes .ledger th,.notes .ledger td{font-size:10px}
+ .ledger th .spot{display:none}
+ .pairStats .num{font-size:17px}.score .num,#end{font-size:17px}
+ .readings b{font-size:14px}#marketPick button{padding-inline:6px}
+}

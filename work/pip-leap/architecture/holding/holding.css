@@ -1,0 +1,40 @@
+body{background:radial-gradient(ellipse at 2% 5%,#0b292b,transparent 33rem),var(--bg)}
+main h1{font-size:clamp(34px,4.7vw,54px)}
+.hint,#coverage{font-size:13px;color:var(--muted)}
+.testing{margin-top:24px}
+#scheduleCards{margin-top:13px}
+#scheduleCards .tile{text-align:left;cursor:pointer;font-weight:600}
+#scheduleCards .tile[aria-pressed=true]{border-color:var(--mint);box-shadow:inset 0 0 0 1px var(--mint);background:#0c2827;color:var(--ink)}
+#scheduleCards strong{white-space:nowrap;font-size:clamp(22px,2.9vw,32px)}
+#scheduleCards .tile small{display:block;line-height:1.4;margin-top:5px}
+.panes{display:grid;grid-template-columns:1.18fr 1fr;gap:15px}
+.panes .panel{margin:0}
+.axis,.plotrow{display:grid;grid-template-columns:85px 1fr 92px;align-items:center;gap:8px;padding:6px 11px}
+.axis{font-size:12px;text-align:center}
+.axis :first-child,.plotrow :first-child{text-align:left}
+.axis :last-child,.plotrow :last-child{text-align:right}
+.plotrow{font-size:14px;width:100%;background:transparent;border:1px solid transparent;margin:1px 0}
+.plotrow[aria-pressed=true]{background:#1a2939;border-color:#3b526a;color:var(--ink)}
+.track{display:block;position:relative;height:24px;background:linear-gradient(90deg,transparent 49.7%,#7191ac 49.7% 50.3%,transparent 50.3%)}
+.track i{position:absolute;top:6px;left:var(--x);height:12px;min-width:1px;width:var(--w);background:currentColor;border-radius:3px}
+.track.unknown{background:repeating-linear-gradient(140deg,#1f3143 0 1px,transparent 1px 6px);height:10px}
+dl{display:grid;grid-template-columns:1fr auto;gap:10px;margin:18px 0;align-items:baseline}dt{color:var(--muted)}
+dd{margin:0;font-weight:750;text-align:right}
+.inside,#turn{border-radius:12px;background:#09131e;padding:13px 15px}
+#receipt h3{font-size:22px;letter-spacing:-.02em;margin:0}
+#receipt .note{margin:8px 0;color:var(--muted)}
+#turn{margin-top:15px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+#turn p{margin:0;grid-column:1/-1}
+#turn small{font-size:13px;display:block;color:var(--muted)}
+#turn strong{font-size:clamp(18px,2.3vw,26px);letter-spacing:-.04em}
+#matchName{color:var(--mint)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.grid strong{font-size:19px;display:block;margin-bottom:8px}
+.grid p{font-size:13px;margin:0}
+@media(max-width:1000px){.panes{grid-template-columns:1fr 1fr}.axis,.plotrow{grid-template-columns:67px 1fr 75px;padding:5px}.inspect{font-size:14px}#scheduleCards strong{font-size:22px}}
+@media(max-width:790px){.panes{grid-template-columns:minmax(0,1fr)}.grid,#turn{grid-template-columns:1fr 1fr}.testing label{display:grid;grid-template-columns:1fr;gap:6px}select{width:100%;max-width:100%}#choices{gap:8px}#about{margin:12px 0 20px}.grid,#turn{gap:10px}}
+@media(max-width:475px){.axis,.plotrow{grid-template-columns:58px 1fr 72px;gap:3px;font-size:12px}.axis{font-size:10px}
+#scheduleCards .tile{padding:10px}#scheduleCards .tile strong{font-size:clamp(16px,5.4vw,21px)}#scheduleCards .tile small{font-size:11px}
+.grid .inside{padding:10px}.grid .inside p{font-size:12px}.grid .inside strong{font-size:15px}#turn small{font-size:12px}#turn strong{font-size:16px}#turn{padding:10px}
+dl{font-size:12px;gap:9px}.plotrow{font-size:12px}.testing label{width:100%}#choices button{padding:8px 10px}.brand{font-size:15px}}
+@media(max-width:365px){#choices button{font-size:11px;padding:8px}.grid,#turn{gap:7px}.inside{padding:10px}.wrap{width:94%}}

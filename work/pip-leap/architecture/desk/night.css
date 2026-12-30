@@ -1,0 +1,19 @@
+.nightNote{border:1px solid #2c4a4c;background:linear-gradient(105deg,#102526,#0c1723 60%);border-radius:21px;padding:22px 24px;margin:26px 0 8px;scroll-margin-top:12px;outline-offset:6px}
+.nightNote .nightTitle{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 18px}
+.nightNote .nightTitle h1{font-size:clamp(22px,3.6vw,30px);letter-spacing:-.04em;line-height:1.24;margin:6px 0;color:var(--ink)}
+.nightTitle small,.nightNote p{font-size:13px;line-height:1.56;color:#b8ccd9}
+.nightNote>p{margin:5px 0 14px}
+.nightNote a{color:var(--sky);text-decoration:none}
+.nightNote a:focus-visible{outline:2px solid var(--up);outline-offset:2px}
+.nightBlocks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0}
+.nightBlocks article{display:flex;align-items:stretch;flex-direction:column;border:1px solid #2b424b;padding:16px 18px;background:#0a151e;border-radius:14px;min-width:0;overflow-wrap:anywhere}
+.nightBlocks h3{color:#b4c8d5;font-size:13px;line-height:1.45;margin:0 0 5px;font-weight:650}
+.nightBlocks strong{font-size:clamp(20px,2.8vw,26px);font-weight:750;letter-spacing:-.04em;line-height:1.32;color:#f0f7fc;font-variant-numeric:tabular-nums}
+.nightBlocks article:first-child strong{color:#c3ebe9}.nightNote+.intro h2{font-size:clamp(24px,3.4vw,39px);line-height:1.13;letter-spacing:-.046em}.nightBlocks article:nth-child(3):last-child{grid-column:1/-1}
+.nightBlocks p{margin:6px 0 14px;flex:1}
+.nightBlocks a{font-size:13px;line-height:1.42;font-weight:700;align-self:flex-start}
+.nightNote .nightLast{display:flex;align-items:center;justify-content:space-between;gap:9px 16px;flex-wrap:wrap;font-size:13px;font-weight:650;line-height:1.45;margin:17px 2px 0}
+.nightLast span{color:var(--mist)}
+.nightNote h1,.nightNote p,.nightNote span,.nightNote a,.nightNote strong{overflow-wrap:anywhere}
+@media(max-width:695px){.nightNote{padding:15px;border-radius:16px;margin-top:14px}.nightBlocks{grid-template-columns:minmax(0,1fr);gap:10px}.nightBlocks article{padding:14px}.nightNote .nightLast{display:grid;justify-content:flex-start}.nightBlocks p{margin-bottom:10px}}
+@media print{.nightBlocks article{break-inside:avoid}.nightNote,.nightBlocks article{color:#161719;background:white}.nightNote *{color:inherit!important}}

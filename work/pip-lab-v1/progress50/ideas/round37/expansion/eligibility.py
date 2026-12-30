@@ -1,0 +1,88 @@
+"""Cross-check the published concentration tables against the same released rows."""
+import csv
+from collections import Counter
+from decimal import Decimal as D, getcontext
+from pathlib import Path
+
+
+getcontext().prec = 80
+folder = Path(__file__).resolve().parent
+new, old = folder.parent, folder.parents[2] / "source"
+quantum = D("0.000000000001")
+
+
+def load(path):
+    with path.open(encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def case(row):
+    return row["window"], row.get("feed", row.get("execution")), row["micro"]
+
+
+def scoped(root, name):
+    return [r for r in load(root / name)
+            if root == new or (r["mode"] == "daily" and r["signal"] == r["execution"])]
+
+
+if __name__ == "__main__":
+    coins = load(folder / "Coins.csv")
+    layers = load(folder / "Layers.csv")
+    busy = load(folder / "Busy.csv")
+    causes = load(folder / "Causes.csv")
+    assert len(coins) == 56 and len(layers) == 24 and len(causes) == 8
+    records = {}
+    for side, base in (("old", old), ("new", new)):
+        reviews = scoped(base, "Reviews.csv")
+        sales = scoped(base, "Sales.csv")
+        for account in causes:
+            key = case(account)
+            relevant = [r for r in reviews if case(r) == key and r["symbol"]]
+            purchased = [r for r in sales if case(r) == key]
+            ledger = [r for r in coins if case(r) == key]
+            assert len(ledger) == len({r["symbol"] for r in ledger}) == 7
+            blockers = Counter()
+            for r in relevant:
+                held = [s["symbol"] for s in purchased if s["entry"] <= r["decision"] <= s["exit"]]
+                assert len(held) == int(r["status"] == "busy")
+                if held:
+                    blockers[r["symbol"], held[0]] += 1
+            assert blockers == Counter({(r["nominee"], r["held"]): int(r[side])
+                                        for r in busy if case(r) == key and int(r[side])})
+            reached = [r for r in relevant if r["status"] in ("close", "open", "bought")]
+            assert len(reached) == len(relevant) - sum(blockers.values()) - int(account[side + "_late"])
+            for c in ledger:
+                symbol = c["symbol"]
+                matches = [r for r in relevant if r["symbol"] == symbol]
+                checks = [r for r in reached if r["symbol"] == symbol]
+                lots = [r for r in purchased if r["symbol"] == symbol]
+                assert len(matches) == int(c[side + "_nominations"])
+                assert len(lots) == int(c[side + "_bought"])
+                assert sum(D(r["debit"]) for r in lots) == D(c[side + "_debit"])
+                reasons = Counter(r["status"] for r in matches)
+                assert all(reasons[s] == int(c[side + "_" + s]) for s in ("busy", "late", "close", "open"))
+                assert len(checks) == reasons["close"] + reasons["open"] + len(lots)
+                record = records.setdefault(key + (symbol,), dict(window=key[0], feed=key[1],
+                                             micro=key[2], symbol=symbol))
+                for field, value in dict(at_close=len(checks), all_at_close=len(reached),
+                        refused_close=reasons["close"], at_open=len(checks)-reasons["close"],
+                        refused_open=reasons["open"], funded=len(lots)).items():
+                    record[side + "_" + field] = value
+            for row in (p for p in layers if case(p) == key):
+                values = {c["symbol"]: D(c[side + "_" + row["layer"]]) for c in ledger}
+                total = sum(values.values())
+                high = max(values.values())
+                assert total == D(row[side + "_total"]) and high == D(row[side + "_top_value"])
+                assert min(k for k, v in values.items() if v == high) == row[side + "_top"]
+                assert (100 * high / total).quantize(quantum) == D(row[side + "_top_pct"])
+                assert sum((v / total) ** 2 for v in values.values()).quantize(quantum) == D(row[side + "_hhi"])
+    for field in ("nominations", "bought", "debit"):
+        subset = [p for p in layers if p["window"] == "full" and p["layer"] == field]
+        smaller = sum(D(p["new_top_value"])*D(p["old_total"]) < D(p["old_top_value"])*D(p["new_total"])
+                      for p in subset)
+        print(field, "strictly lower largest share", smaller, "/", len(subset))
+    assert len(records) == 56
+    with (folder / "Eligibility.csv").open("x", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(next(iter(records.values()))), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(records.values())

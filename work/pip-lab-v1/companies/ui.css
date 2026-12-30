@@ -1,0 +1,81 @@
+.a11y{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.choices,.primary,.finder,.cautions,.fragility,.score,.other{display:grid;gap:16px;align-items:start}
+.choices{grid-template-columns:1.05fr .68fr 1.7fr;align-items:center;margin-top:2px}
+.choices>*{min-width:0}.choices p{margin:.2em 0 0}
+.explain{padding-left:16px;border-left:var(--line);font-size:14px}
+.ribbon{border-block:1px solid #493b22;background:#211e18;color:#e4cfaa;display:flex;gap:10px 16px;padding:12px 18px;border-radius:10px;margin:20px 0;font-size:13px}
+.ribbon b{color:var(--gold);white-space:nowrap}
+.primary{grid-template-columns:1.95fr 1fr;align-items:stretch}
+.align{text-align:right}
+.hero{background:linear-gradient(135deg,#151f24 0%,var(--card) 52%);align-content:start}
+.hero .huge{color:var(--ink);margin-top:4px}
+.legend,.dateaxis,.key,.quick,.switch{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.legend,.dateaxis,.key{color:#c1ced6;font-size:12px;font-weight:630}
+.legend{margin-top:12px;gap:12px}
+.legend i,.key i{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:3px;vertical-align:baseline}
+.legend i{background:var(--a)}.legend i.ii{background:var(--sky)}
+.legend button,.dateaxis button{min-height:32px;padding:3px 10px;font-size:12px;border-radius:8px}
+.legend button{margin-left:auto}
+.linechart{width:100%;margin:9px 0 4px;cursor:crosshair;touch-action:pan-y}
+#history{display:block;width:100%;height:207px;overflow:visible}
+#cursor{width:100%;margin:0;height:21px;cursor:pointer}
+.dateaxis{justify-content:space-between;gap:6px}
+.attribution,.compare{padding:15px;border-radius:13px;border:var(--line);margin-top:15px;background:#0f1418}
+.attribution p{font-size:13px}
+#selected{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0 6px}
+#selected span{font-size:12px;font-weight:760;padding:3px 9px;color:#bef4db;border-radius:6px;background:#1e312b}
+.values{margin-top:15px;font-size:14px}
+.values div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0}
+.values div+div{border-top:var(--line)}
+.values dt{color:var(--muted)}
+.values dd{color:var(--ink);font-weight:750;text-align:right}
+#worstWhen,#concWhen{font-size:12px;display:block;color:var(--dim)}
+.values dd.down{color:var(--bad)}
+.fresh,.cautions,.fragility{margin:16px 0 0}
+.score{grid-template-columns:repeat(4,minmax(0,1fr));margin:20px 0;background:var(--soft);border-radius:14px;gap:14px;padding:16px 20px}
+.switch{margin-bottom:6px}.blocks div{cursor:pointer}.score .num{display:block;font-size:clamp(22px,2.2vw,27px);margin-top:5px}
+.gain{background:var(--a)}.earn{background:#627682}.loss{background:#e79084}
+.blocks{display:flex;height:44px;align-items:stretch;gap:2px}
+.blocks div{flex:1 1 auto;min-width:0;border-radius:3px}
+.blocks div.chosen{box-shadow:0 0 0 2px var(--ink);z-index:1}
+.key{margin:11px 0;gap:8px 20px}
+.finder{align-items:center;grid-template-columns:.65fr auto 1.6fr;margin:12px 0 16px;padding-top:16px;border-top:var(--line)}
+.finder p{font-size:14px}
+.quick{gap:6px}
+.quick button,.switch button{padding:8px 12px}
+.quick{align-self:end}
+.other,.cautions{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;font-size:14px}
+.other span,.other strong{display:block}.other strong{font-size:19px}
+.fragility{grid-template-columns:1.5fr .92fr;align-items:center;gap:clamp(20px,5vw,60px);background:linear-gradient(145deg,#25211b, var(--card) 65%)}
+.fragility p{font-size:14px}
+.compare .huge{margin:4px 0}
+@media(max-width:980px){
+.primary{grid-template-columns:1.54fr 1fr}
+.choices{grid-template-columns:1.3fr 1fr}.explain{grid-column:1/-1}
+.finder{grid-template-columns:1fr 1fr}
+.finder p{grid-column:1/-1}
+.values{font-size:13px}
+}
+@media(max-width:760px){
+.primary,.cautions,.fragility{grid-template-columns:minmax(0,1fr)}
+.score{grid-template-columns:1fr 1fr;padding:14px 16px}
+.ribbon{display:grid;gap:4px;padding:12px 15px}
+.blocks{height:36px;gap:1px}
+}
+@media(max-width:560px){
+.choices,.finder,.other{grid-template-columns:minmax(0,1fr)}
+.choices,.finder{gap:12px}
+.hero .align{text-align:left}
+.hero .num{font-size:20px}
+.dateaxis button{padding:3px 7px}
+#history{height:178px}
+.other{gap:10px}
+}
+@media(max-width:400px){
+.dateaxis span{display:none}.score{gap:11px;padding:13px 10px}
+.score .num{font-size:18px}
+.score .sub{font-size:12px}
+.quick,.switch{gap:5px}.quick button,.switch button{padding:6px 9px}
+.legend{gap:7px}.legend button{padding-inline:6px}
+.blocks{height:31px;gap:0}.blocks div{border-radius:0}
+}

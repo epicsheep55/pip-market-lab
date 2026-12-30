@@ -1,0 +1,44 @@
+.sizeSwitch,.sizeStats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sizeSwitch{grid-template-columns:minmax(160px,.66fr) minmax(260px,1fr);margin:16px 0}
+.sizeSwitch label{display:grid;gap:8px;min-width:0}
+.sizeSwitch select{width:100%;min-width:0;max-width:100%;margin-left:0;font-size:14px;min-height:44px}
+.sizeStats>div{display:grid;gap:6px;border:1px solid var(--line);border-radius:14px;padding:15px;background:#101e2a;align-content:start}
+.sizeStats b{font-size:24px;letter-spacing:-.03em;color:#edf8fd;line-height:1.2}
+.sizeStats strong{font-size:14px;color:#b5d0ff}.sizeStats span{font-size:13px}.sizeStats small{font-size:13px}
+#sizeDifference{color:#edf8fd}#sizeCap{border-left:2px solid var(--sun);padding-left:12px}
+@media(max-width:630px){.sizeSwitch{grid-template-columns:minmax(0,1fr)}.sizeStats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sizeStats>div{padding:11px}.sizeStats b{font-size:20px}.sizeSwitch select{font-size:14px;padding-inline:8px}}
+@media(max-width:390px){.sizeStats{grid-template-columns:1fr}.sizeSwitch select{font-size:13px}}
+.routeBreak{margin:16px 0;background:#0c1924;border:1px solid var(--line);border-radius:18px;color:var(--mist);font-size:14px;scroll-margin-top:90px}
+.routeBreak summary{color:var(--up);font-weight:720;padding:16px 18px;cursor:pointer}
+.routeBreak[open] summary{border-bottom:1px solid var(--line)}
+.routeBreak>div{padding:18px}.routeBreak p{max-width:97ch;line-height:1.55;margin:12px 0}
+.routeBreak h3{font-size:clamp(19px,2vw,25px);margin:6px 0;line-height:1.2;letter-spacing:-.03em;color:var(--ink,#eff8ff)}
+.bootbar{display:grid;grid-template-columns:26fr 27fr 8fr;border-radius:6px;overflow:hidden;gap:3px;height:12px;margin:19px 0 13px}
+.bootbar i:first-child{background:#a4bdff}.bootbar i:nth-child(2){background:#ffa094}.bootbar i:nth-child(3){background:#f6c17b}
+.bootcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.bootcards>div{background:#101e2a;border:1px solid var(--line);border-radius:14px;display:grid;grid-template-columns:auto 1fr;align-content:start;gap:6px 10px;padding:14px;align-items:center}
+.bootcards b{font-size:26px;line-height:1.15;letter-spacing:-.025em;color:#a4bdff}
+.bootcards>div:nth-child(2) b{color:#ffa094}.bootcards>div:nth-child(3) b{color:#f6c17b}
+.bootcards strong{color:#eff7fc;font-weight:710}.bootcards span{grid-column:1/-1;line-height:1.45}
+@media(max-width:730px){.bootcards{grid-template-columns:1fr;gap:8px}.bootcards>div{padding:12px}.routeBreak>div{padding:14px}}
+.updateReceipt,.timeWindow,.pilotLinks,.pilotLine{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.updateReceipt{justify-content:space-between;border-top:1px solid var(--line);margin:22px 0 16px;padding:15px 4px 0;color:var(--mist);font-size:13px}
+.updateReceipt b{color:var(--up)}
+.pilotCompare label{display:flex;flex-wrap:wrap;align-items:center;gap:12px;color:var(--mist);font-size:13px}
+.timeWindow{display:grid;grid-template-columns:minmax(140px,.8fr) minmax(140px,.8fr) minmax(280px,2fr);margin-top:8px}
+.timeWindow article{display:grid;padding:16px;border:1px solid var(--line);border-radius:16px;gap:4px;background:#0b1620}
+.timeWindow article small,.timeWindow article span{color:var(--mist);font-size:13px}
+.timeWindow article b{font-size:clamp(23px,2.5vw,33px);letter-spacing:-.04em}
+.timeWindow p{margin:0 0 6px;line-height:1.55;font-size:14px}
+.timeWindow .pilotCash{color:var(--sun);margin:0}.timeWindow>div{padding:6px}
+.pilotLinks{margin-top:16px;gap:8px 24px;font-size:13px}
+.pilotCompare details{margin-top:16px;padding-top:13px;border-top:1px solid var(--line);color:var(--mist);font-size:14px}
+.pilotCompare summary{color:var(--up);cursor:pointer;font-weight:710}
+.pilotLine{display:grid;grid-template-columns:1.3fr .7fr 1fr 1fr;gap:6px;text-align:right;border-bottom:1px solid var(--line);padding:9px 4px;font-variant-numeric:tabular-nums}
+.pilotLine span:first-child{text-align:left;font-weight:720}
+.pilotLine:first-child{color:var(--mist);font-size:12px;margin-top:14px}
+@media(max-width:800px){.timeWindow{grid-template-columns:repeat(2,minmax(0,1fr))}.timeWindow>div{grid-column:1/-1}}
+@media(max-width:560px){.timeWindow{gap:8px}.timeWindow article{padding:10px}.timeWindow article small,.timeWindow article span{font-size:11px}
+.pilotLine{grid-template-columns:1fr .8fr 1fr 1fr;font-size:12px;padding-inline:0;gap:3px}
+.pilotLine:first-child{font-size:11px}.timeWindow article b{font-size:21px}}

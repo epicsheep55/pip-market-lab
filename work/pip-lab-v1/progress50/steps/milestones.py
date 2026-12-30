@@ -1,0 +1,132 @@
+"""Replace only a known offline roadmap, after checking receipt identities and the draft layout."""
+from pathlib import Path
+from urllib.parse import quote
+import sys,json,os,re,runpy
+F=Path(__file__).resolve().parent
+sys.path.insert(0,str(F))
+import revise as r
+p=r.p
+base='9b77c789858088851403a6ab1c5b835c3ec7dff07654d64dc23455c3e35094c3'
+def validated(name):
+    assert re.fullmatch('[A-Z][a-zA-Z0-9]{1,28}',name)
+    cfg=p.data(name+'.json')
+    src=cfg['prior']
+    assert re.fullmatch('[a-f0-9]{64}',src)
+    assert p.sha(r.render(p.OUT))==base and p.h(F/('Proof-'+base[:12]+'.json'))=='c86772c7261f112ff69758d8a4870fae87391e71bda975a181f1c1d79ff34aa7'
+    if src!=base:
+        prior=p.data('Proof-'+src[:12]+'.json')
+        assert prior['page']==src and prior['base']==base
+    doc=r.updated()
+    entries=doc['steps']
+    files=[F/i for i in ('Milestones.html','milestones_layout.cjs','milestones.py','Next.json',name+'.json')]
+    refs={}
+    for fn,h in cfg['verified'].items():
+        a=(F.parent/fn).resolve()
+        assert a.is_relative_to(F.parent)and p.h(a)==h
+        refs[fn]=a
+    assert 'steps/sample/Confirmation.json'in refs
+    proof=runpy.run_path(str(F/'sample/confirm.py'))['result']()
+    assert proof==p.data('sample/Confirmation.json')and proof['trades']==0 and not proof['live_authority']
+    if proof['confirmed']:
+        first=entries[0]
+        first['gone']=2
+        first['todo'][1]=['done','Identify one qualifying pool','The public scan found a matching coin and pool. Both risk checks passed at that time. That reference has expired.']
+        first['next']='On a fresh eligible market, check a 50¢ buy and a sale of exactly the minimum tokens received. Use the same pool within 12 seconds.'
+        first['fail']='Keep both vetoes. If a quote expires, is for another amount or uses an unsupported route, record the failure and start again on a fresh market.'
+    assert [s.get('gone')for s in entries]==[1+int(proof['confirmed']),0,0,0,0,None]
+    if 'evidence/round25/Status.json'in refs:
+        advanced=json.loads(p.blob(refs['evidence/round25/Status.json']))
+        assert advanced['live_authority']is False
+        assert [(s['gone'],s['n'])for s in advanced['steps']]==[(s.get('gone'),s.get('n'))for s in entries]
+    size=json.loads(p.blob(refs['steps/size/Conditional.json']))
+    assert not any(size[k] for k in ('fresh_price_pairs','live_authority','verified_trades','actual_fees'))
+    assert len(size['rows'])==24 and len({(a['capital_cents'],a['tier_bps'],a['size'],a['bridge'])for a in size['rows']})==24
+    assert all(a['required']<a['recover']if a['possible']else a['required']is None for a in size['rows'])
+    doc['sizes']=[{k:a[k] for k in ('capital_cents','tier_bps','size','bridge','plan_cents','deposit','principal','recover','required','possible')} for a in size['rows']]
+    first=entries[0]
+    first['what']='Can we get a valid price to buy and sell on the same market?'
+    if first['gone']==1:
+        first['next']='Check both prices on a fresh PumpSwap market so the risk agents can decide. Keep the 50¢ practice test separate from the $8 order size.'
+        first['todo'][1][2]='Match the token and pool. Verify the original time and both risk votes. The market check expires after 90 seconds.'
+    first['todo'][2][2]='Within 12 seconds of the 50¢ practice quote, price a sale of its exact minimum units. Both routes must pass.'
+    first['todo'][3][2]='Limit the practice entry to 62¢ including setup. Check 95% recovery after charges. Keep locked deposits separate.'
+    entries[1]['todo'][0][2]='Recalculate the exact amount for the intended balance, costs and reserves. Recheck both prices at that size.'
+    status=json.loads(p.blob(refs['evidence/round35/Status.json']))
+    assert (status['gone'],status['n'])==(first['gone'],first['n'])
+    assert status['verified_trades']==entries[3]['gone'] and not status['live_authority']
+    compare=json.loads(p.blob(refs['ops/Sixth.json']))
+    assert not compare['live_authority'] and compare['verified_trades']==0
+    assert p.h(refs['ops/Sixth.json'])=='b050293296b9901f0aa7ff85ddb815f167a5faec831437a83fb78199685ae796'
+    doc['history']=compare['stats']
+    assert set(doc['history'])=={'0','25','27','29','31','35','37'}
+    study=json.loads(p.blob(refs['ops/Ninth.json']))
+    assert not study['live_authority'] and study['verified_trades']==0
+    f=study['sample']
+    assert f['eligible']==0 and f['original_decisions']==179 and f['allowances']==30001
+    doc['funnel']=f['funnel']
+    doc['reasons']=f['reason_counts']
+    assert doc['funnel']['market']==dict(done=first['gone'],total=first['n'])
+    assert doc['funnel']['paper']==dict(done=entries[3]['gone'],total=entries[3]['n'])
+    assert doc['funnel']==json.loads(p.blob(refs['evidence/round43/Progress.json']))
+    doc['history']=study['stats']
+    doc['order']=['0','daily','43','41','37','35','31','29','27','25']
+    assert set(doc['order'])==set(doc['history'])
+    doc['asof']=cfg['asof']
+    doc['lead']='One example had both prices. It failed the cost check. No rule has shown repeatable gains after costs.'
+    assert len(cfg['notes'])==6
+    for s,note in zip(entries,cfg['notes'],strict=True):
+        assert type(note)is str and 10<=len(note)<=340
+        s['observation']=note
+    t={**r.t,'work':p.ROOT/'TASKS.md','owners':refs[cfg['teams']],'proof':refs[cfg['sample']]}
+    for k in doc['history']:
+        if k=='daily':continue
+        t['hist'+k]=refs['evidence/round39/Review.md'if k=='0'else f'ideas/round{k}/Review.md']
+    t['hist0']=refs['ops/Ninth.md']
+    t['histdaily']=refs['evidence/round41/Review.md']
+    t['diagnosis']=refs['execution/round43/Review.md']
+    t['charges']=refs['costs/round43/Review.md']
+    t['case']=refs['steps/size/README.md']
+    entries[0]['proof']='See the 30-minute sample'
+    for kind in ('growth','plan','work','owners','proof','handoff'):assert p.blob(t[kind])
+    assert len(entries)==6 and all(k in t for k in (s['link']for s in entries))
+    files.extend(refs.values())
+    return doc,t,files,src
+def render(doc,t,path):
+    model=dict(doc,links={k:quote(os.path.relpath(f,path).replace('\\','/')) for k,f in t.items()})
+    template=p.blob(F/'Milestones.html').decode()
+    assert template.count('@@MODEL@@')==1
+    return template.replace('@@MODEL@@',json.dumps(model,ensure_ascii=False).replace('<',r'\u003c')).encode()
+def run(action,key,args):
+    assert action in ('preview','publish','verify')
+    doc,t,files,src=validated(key)
+    draft=render(doc,t,F)
+    page=render(doc,t,p.OUT)
+    a,b=p.sha(draft),p.sha(page)
+    dest=r.dest
+    archive=F/('Previous-'+src[:12]+'.txt')
+    preview=F/('Draft-'+a[:12]+'.html')
+    if action=='preview':
+        assert not args and p.h(dest)in (src,b)
+        print(p.save(preview,draft,True),b)
+        return
+    assert args==[a,b]and p.blob(preview)==draft
+    qa=F/('QA-'+a[:12]+'-draft.json')
+    layout=json.loads(p.blob(qa))
+    assert layout['pin']==a and layout['reader']==p.h(F/'milestones_layout.cjs')
+    assert layout["selections"]==80 and layout["checks"]==632
+    assert layout["segments"]==140 and layout["charges"]==154
+    assert layout['coverage']==84 and len(set(layout['widths']))==14
+    if action=='publish'and p.h(dest)==src:
+        assert p.save(archive,p.blob(dest),True)==src
+        tmp=p.OUT/('Roadmap-'+b[:12]+'.tmp')
+        assert p.save(tmp,page,True)==b and p.h(dest)==src
+        os.replace(tmp,dest)
+    assert p.h(archive)==src and p.blob(dest)==page
+    if action=='verify':
+        assert p.data('QA-'+b[:12]+'-installed.json')=={**layout,'pin':b}
+    files.extend([qa,archive])
+    audit={'base':base,'prior':src,'page':b,'preview':a,'source':{f.relative_to(p.ROOT).as_posix():p.h(f)for f in files}}
+    print(a,b,p.save(F/('Proof-'+b[:12]+'.json'),p.encode(audit),action=='publish'))
+if __name__=='__main__':
+    assert sys.flags.isolated and __debug__ and sys.version_info[:2]==(3,12)
+    run(sys.argv[1],sys.argv[2],sys.argv[3:])

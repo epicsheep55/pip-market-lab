@@ -4,13 +4,13 @@
 
 Pip is a Python research platform for studying market signals in crypto and equities. I built it with AI assistance to make each decision inspectable, from the first observation to the checks that can still block an order. The twelve voting agents are deterministic Python workers. AI assisted with design, implementation, test generation and independent review during development.
 
-[Download the project](https://github.com/epicsheep55/pip-market-lab/archive/refs/heads/main.zip) · [Decision demo](demo/) · [Stock and crypto replay](replay/README.md) · [Architecture](docs/ARCHITECTURE.md) · [Python app](outputs/crypto_consensus/)
+[Download all source](https://github.com/epicsheep55/pip-market-lab/archive/refs/heads/main.zip) · [Download the 237 KB demo](https://github.com/epicsheep55/pip-market-lab/archive/5d47a8ed46e9fa8936c1a1bda425a7b104368e0b.zip) · [Architecture](docs/ARCHITECTURE.md) · [AI workflow](docs/AI_WORKFLOW.md) · [Research](work/README.md)
 
 ![Pip's offline decision replay shows 11 yes votes. The holder-concentration veto still blocks the decision.](docs/assets/decision-replay.png)
 
 ## Try it in one minute
 
-1. Download and extract the ZIP, or clone the repository.
+1. Extract either ZIP. The small one includes the walkthrough and the stock and crypto example. The full version also includes the engine, tests and research archive.
 2. Open **`demo/index.html`** in a browser. Select **Rug Filter** to see how one risk check can stop an 11–1 vote.
 3. Switch to **Passing vote**. Drag the quote age past 60 seconds. The decision still passed at the time of the vote, but its quote has expired.
 
@@ -26,14 +26,14 @@ The walkthrough uses fictional inputs. It works from disk with no server, keys, 
 | How can a passing vote still fail? | [Risk checks](outputs/crypto_consensus/agents/risk.py), [route validation](outputs/crypto_consensus/live/routes.py) and [preflight](outputs/crypto_consensus/live/preflight.py) |
 | How do you avoid looking ahead in a simulation? | [Replay rules](replay/example.py) and [tests](replay/test_replay.py) |
 
-### Verify the voting rule
+### Verify the voting rule in the full project
 
 ```sh
 python demo.py
 python verify.py
 ```
 
-The first command runs two fictional candidates through the actual ballot counter. The second checks all **4,096 complete YES/NO combinations**, malformed inputs and the four browser scenarios. Of the 79 patterns with at least ten YES votes, 23 contain a risk veto. Exactly 56 pass the complete ballot rule. That number has no predictive meaning for market behavior.
+The first command runs two versions of a fictional candidate through the actual ballot counter. The second checks all **4,096 complete YES/NO combinations**, malformed inputs and the four browser scenarios. Of the 79 patterns with at least ten YES votes, 23 contain a risk veto. Exactly 56 pass the complete ballot rule. That number has no predictive meaning for market behavior.
 
 ## Reproduce an experiment
 
@@ -55,9 +55,19 @@ Both gross gains disappear after the modeled costs. Removing the best round mean
 
 These are constructed teaching cases. They establish no historical return, executable price or prospect of profit.
 
+## Explore the research
+
+The [research index](work/README.md) links to the original study code. [Five runnable examples](docs/RESEARCH.md) cover signals, evidence freshness, transaction ordering, cost rounding and incomplete records. Start with this calculation if you want to see why even one unit can change a result.
+
+```sh
+python -B -I -S work/pip-lab-v1/progress50/execution/round25/fee_room/test.py
+```
+
+The [standalone research package](outputs/Pip-Research-Lab/research/README.md) also provides a small, portable edition of the older lab. It works with anonymous, in-memory inputs. The archive retains experiments that need separately sourced data. See [what is included](docs/RELEASE.md).
+
 ## Run the full pipeline
 
-For the application, create an isolated Python 3.12 environment, then run the following commands from the repository root with that environment active.
+For the [Python application](outputs/crypto_consensus/), create an isolated Python 3.12 environment, then run the following commands from the repository root with that environment active.
 
 ```sh
 cd outputs/crypto_consensus

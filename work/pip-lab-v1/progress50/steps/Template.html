@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Pip · The $8 plan</title>
+<style>
+:root{color-scheme:dark;--ink:#f3f5fc;--soft:#b7c1d1;--trim:#2d3542;--mint:#8affe0;--amber:#ffcc87;--page:#0a0d12}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 "Segoe UI Variable","Segoe UI",Arial,sans-serif;background:radial-gradient(75% 520px at 76% -10%,#132c2b00 2%,#14262988 3%,transparent 89%),var(--page);color:var(--ink);min-height:100vh}
+button,a,summary{touch-action:manipulation;cursor:pointer}button{font:inherit;background:transparent;color:inherit;border:0}a{color:var(--mint);text-decoration:none;display:inline-flex;align-items:center;min-height:40px;font-weight:600}a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid #a7d5ff;outline-offset:4px}
+header,main,footer{width:min(1136px,calc(100% - 80px));margin:auto}
+header,.align,.jump,.navline,footer{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{height:78px;border-bottom:1px solid var(--trim)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:25px;letter-spacing:-1.1px}
+.logo span{color:#cfd5e0;padding-left:16px;margin-left:6px;border-left:1px solid #404854;font-size:15px;font-weight:500;letter-spacing:0}
+header .mark,.small{font-size:13px;color:var(--soft);font-weight:500}
+.mark{display:inline-flex;align-items:center;gap:9px}
+.mark:before{content:"";width:7px;height:7px;border:1px solid var(--mint);border-radius:50%}
+.intro{padding:36px 0 32px}
+h1,h2,h3,p,ul{margin:0}h1,h2{letter-spacing:-.04em;font-weight:640;line-height:1.13}
+h1{font-size:clamp(30px,4.1vw,48px)}h1 span{color:var(--mint)}.intro p{margin-top:10px;color:var(--soft);font-size:17px}
+.plan{display:grid;grid-template-columns:minmax(300px,35%) 1fr;gap:26px;align-items:start}
+aside{padding-top:7px}.eyebrow{font-weight:680;letter-spacing:.11em;text-transform:uppercase;font-size:11.5px;color:var(--soft)}
+.navline{padding:0 14px 12px 6px}.navline .small{font-size:12px}
+nav{display:grid;gap:5px}
+nav button{width:100%;border:1px solid transparent;padding:14px 15px;display:grid;align-items:center;grid-template-columns:35px minmax(0,1fr) 14px;gap:13px;text-align:left;border-radius:13px;font-weight:610;font-size:16px}
+nav button:hover{background:#181e28}nav button[aria-current]{border-color:#356254;background:#142a27}
+nav button b{display:grid;place-items:center;color:#cbd4e0;border:1px solid #384252;font-variant-numeric:tabular-nums;font-size:14px;font-weight:600;width:35px;height:35px;border-radius:50%}
+nav button[aria-current] b{background:var(--mint);border-color:transparent;color:#06352b}nav button[aria-current]{color:var(--mint)}
+nav button small{display:block;font-weight:440;font-size:13px;color:var(--soft);margin-top:3px}
+nav button .arrow{color:#95a5bf;line-height:1;font-size:24px;font-weight:450}nav button[aria-current] .arrow{color:var(--mint)}
+#panel{min-width:0;background:linear-gradient(130deg,#181f29 0%,#11161e 83%);border:1px solid #323b48;border-radius:19px;padding:26px 30px 21px;box-shadow:0 14px 44px #0002}
+.tiny{font-size:13px;font-weight:550;color:var(--mint);letter-spacing:.01em}
+#panel h2{font-size:clamp(25px,3vw,32px);margin:14px 0 6px}
+#panel p{color:var(--soft);font-size:15px}#panel .status{font-size:12px;font-weight:610;color:#ced6e4;background:#252f3c;border-radius:9px;padding:5px 10px}
+#panel .status.active{color:var(--amber);background:#392e23}
+.track{margin:19px 0 20px}.track div{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:14px;gap:8px}.track strong{color:var(--mint);font-size:15px}
+meter{width:100%;height:7px;appearance:none;-webkit-appearance:none;display:block;background:#303944;border:0;border-radius:10px;margin-top:9px}
+meter::-webkit-meter-bar{border-radius:10px;background:#303944;height:7px;border:none}meter::-webkit-meter-optimum-value{background:var(--mint);border-radius:10px}meter::-moz-meter-bar{background:var(--mint);border-radius:10px}
+.callout{border-radius:11px;background:#142c2a;border:1px solid #29554b;padding:14px 16px;margin:17px 0 9px}
+.callout .eyebrow{color:var(--mint)}#panel .callout p{color:#e9fff8;font-weight:550;font-size:16px;margin-top:5px}
+#jobs{padding:0;list-style:none;display:grid}
+#jobs li{display:grid;grid-template-columns:23px minmax(0,1fr);gap:12px;border-bottom:1px solid var(--trim);padding:12px 0 13px;align-items:start}
+#jobs li:last-child{border:0}
+#jobs i{margin-top:3px;display:grid;place-items:center;font:700 14px/1 "Segoe UI",sans-serif;letter-spacing:0;border-radius:50%;height:21px;width:21px;border:1px solid #607088;color:var(--soft)}
+#jobs .done i{color:var(--mint);border-color:#367b69;background:#0e3c32}
+#jobs .stop i{color:var(--amber);border-color:#a57a46;background:#423326}
+#jobs .stop h3{color:var(--amber)}
+#jobs h3{font-size:15.5px;line-height:1.45;font-weight:640}#panel #jobs p{font-size:14px;line-height:1.46;margin-top:3px}
+#panel #failure{font-size:14px;padding:12px 0 11px;color:#c6cfdb;border-top:1px solid var(--trim)}
+.jump{font-size:14px;flex-wrap:wrap;gap:6px;margin:3px 0 0}
+.jump button{background:#293443;color:#e2ecfa;font-weight:600;border-radius:9px;min-height:41px;padding:8px 13px}
+.jump button:hover{background:#39485d}
+footer{margin-top:28px;border-top:1px solid var(--trim);padding:16px 0 35px;flex-wrap:wrap;color:var(--soft);font-size:13.5px}
+footer p{max-width:740px}footer a{color:#e5eaf3}
+@media (max-width:900px){header,main,footer{width:calc(100% - 44px)}.plan{gap:18px;grid-template-columns:260px minmax(0,1fr)}nav button{font-size:15px;gap:9px;padding:13px 8px;grid-template-columns:33px minmax(0,1fr) 11px}nav button b{width:33px;height:33px}#panel{padding:21px}.intro{padding:30px 0 22px}}
+@media (max-width:735px){header{height:61px}.plan{display:flex;flex-direction:column;gap:22px}#panel{order:-1;width:100%;scroll-margin:14px}aside{width:100%}.intro p{font-size:15px}.logo span{font-size:14px;padding-left:10px}.logo{font-size:22px;gap:5px}.navline{padding:0 2px 12px}.intro{padding:25px 0 22px}footer{gap:6px;font-size:13px}nav{gap:2px}nav button{padding:10px 13px;gap:12px}}
+@media (max-width:470px){header,main,footer{width:calc(100% - 28px)}header{gap:8px}.logo span{display:none}#panel{padding:17px 16px;border-radius:15px}.callout{padding:12px 13px}#panel .callout p{font-size:15px}.track div{font-size:13px}.track strong{font-size:14px}header .mark{font-size:12px}#panel #jobs li{gap:9px}.jump{font-size:13px}.tiny{font-size:12px}.align{gap:6px}#panel .status{padding:4px 7px;font-size:11.5px}#panel #jobs p{font-size:13.5px}#jobs h3{font-size:14.5px}#panel h2{font-size:24px}.intro p{font-size:14.5px}.intro h1{font-size:29px}}
+@media (max-width:365px){.track div{flex-wrap:wrap}.align{flex-wrap:wrap}.intro h1{font-size:27px}}
+@media print{header,main,footer{width:100%}.plan{display:block}aside,.jump{display:none}.intro{padding:10px 0}body,#panel,.callout{background:white!important;color:#14191c!important}body *{color:inherit!important}#panel{box-shadow:none}}
+</style></head>
+<body>
+<header><div class="logo"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path fill="#8affe0" d="M4 10Q4 3 11 3H21a8 8 0 0 1 0 16h-7v-6h7a2 2 0 0 0 0-4h-9a2 2 0 0 0-2 2v15a3 3 0 1 1-6 0Z"/><circle cx="19" cy="25" r="3.7" fill="#93a7ff"/></svg>Pip<span>The $8 plan</span></div><span class="mark">Research only · 29 Dec 2026</span></header>
+<main>
+<div class="intro"><h1>Can <span>$8</span> grow after costs?</h1><p id="lead"></p></div>
+<div class="plan">
+<aside><div class="navline"><span class="eyebrow">The six steps</span><span class="small">Select a step</span></div><nav aria-label="Plan steps" id="nav"></nav></aside>
+<section id="panel" aria-labelledby="headline" tabindex="-1">
+<div class="align"><span class="tiny" id="owner"></span><span class="status" id="stage"></span></div>
+<h2 id="headline"></h2><p id="what"></p>
+<div class="track" id="track"><div><span id="ratio"></span><strong id="pct"></strong></div><meter id="bar" min="0" max="100" aria-labelledby="ratio"></meter></div>
+<div class="callout"><div id="nexttag" class="eyebrow"></div><p id="next"></p></div>
+<ul id="jobs"></ul>
+<p id="failure"></p>
+<div class="jump"><a id="read"></a><button id="go"></button></div>
+</section>
+</div>
+</main>
+<footer><p>Bars count checks for a single step. They don’t predict profit. No orders or wallet access on this page.</p><a id="growth">Explore the simulations ↗</a></footer>
+<script>
+'use strict'
+const model=@@MODEL@@;
+const get=id=>document.getElementById(id);
+const nodes=(name,message)=>{const n=document.createElement(name);n.textContent=message;return n};
+const txt=(key,line)=>{get(key).textContent=line};
+txt('lead',model.lead);get('growth').href=model.links.growth;
+const size=model.steps.length;
+const items=model.steps.map((s,j)=>{
+ const b=nodes('button',''),hdr=nodes('span',s.title);
+ b.type='button';hdr.append(nodes('small',s.who+' · '+(j===0?'In progress':s.near)));
+ b.append(nodes('b',String(j+1).padStart(2,'0')),hdr,nodes('span','›'));
+ b.lastChild.className='arrow';b.lastChild.setAttribute('aria-hidden','true');
+ b.setAttribute('aria-controls','panel');b.addEventListener('click',()=>selectStep(j,true));
+ get('nav').append(b);return b;
+});
+function selectStep(i,move){
+ const s=model.steps[i];
+ items.forEach((b,j)=>{if(i===j)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+ txt('owner','Step '+(i+1)+' of '+size+'  ·  '+s.who);txt('stage',s.near);get('stage').classList.toggle('active',i===0);
+ txt('headline',s.title);txt('what',s.what);
+ get('track').hidden=!s.n;
+ if(s.n){txt('ratio',s.n===1?(i===1?'No rule qualifies yet':'No full example yet'):s.gone+' of '+s.n+' '+s.measure);const pc=100*s.gone/s.n;txt('pct',pc+'%');get('bar').value=pc}
+ txt('nexttag',i===0?'Next action':i===size-1?'For you':'Finish this step');txt('next',s.next);
+ const list=get('jobs');list.replaceChildren();
+ for(const [type,title,detail]of s.todo){
+  const li=nodes('li','');li.className=type;const icon=nodes('i',type==='done'?'✓':type==='stop'?'!':'');
+  icon.setAttribute('aria-label',type==='done'?'Done':type==='stop'?'Blocked':'Pending');icon.setAttribute('role','img');
+  const d=nodes('div','');d.append(nodes('h3',title),nodes('p',detail));li.append(icon,d);list.append(li)
+ }
+ txt('failure',s.fail);txt('read',s.proof+' ↗');get('read').href=model.links[s.link];
+ txt('go',i===size-1?'← Current step':'View step '+(i+2)+' →');get('go').onclick=()=>selectStep((i+1)%size,true);
+ if(move){get('panel').focus({preventScroll:true});if(innerWidth<=735||get('panel').getBoundingClientRect().top<0)get('panel').scrollIntoView({block:'start'});}
+}
+selectStep(0,false);
+</script>
+</body></html>
